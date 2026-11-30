@@ -1,5 +1,5 @@
 <template>
-  <section class="py-24 md:py-32 px-6 bg-[#fcf9f8] border-t border-[#e5e2e1]">
+  <section v-if="managed.length" class="py-24 md:py-32 px-6 bg-[#fcf9f8] border-t border-[#e5e2e1]" data-testid="home-clinics-section">
     <div class="max-w-[1200px] mx-auto">
       
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-16 md:mb-24">
@@ -18,7 +18,7 @@
       </div>
 
       <!-- Clínicas administradas (/admin/paginas/clinicas-aliadas): imagen principal + nombre, con enlace a su tarjeta -->
-      <ul v-if="managed.length" class="grid grid-cols-2 lg:grid-cols-5 border-t border-l border-[#e5e2e1]" data-testid="home-clinics">
+      <ul class="grid grid-cols-2 lg:grid-cols-5 border-t border-l border-[#e5e2e1]" data-testid="home-clinics">
         <li v-for="(clinic, index) in managed" :key="clinic.id" class="border-b border-r border-[#e5e2e1]">
           <NuxtLink
             :to="`/clinicas-aliadas#${clinic.id}`"
@@ -33,24 +33,6 @@
         </li>
       </ul>
 
-      <!-- Respaldo mientras no haya clínicas administradas: logos históricos (sin enlace), como antes -->
-      <div v-else class="grid grid-cols-2 lg:grid-cols-5 border-t border-l border-[#e5e2e1]">
-        <div
-          v-for="(clinic, index) in clinics"
-          :key="clinic.id"
-          class="group relative aspect-square lg:aspect-auto lg:h-56 border-b border-r border-[#e5e2e1] flex flex-col items-center justify-center p-8 hover:bg-white transition-colors"
-        >
-          <span class="absolute top-4 left-5 text-[10px] font-bold tracking-widest text-[#e5e2e1] group-hover:text-[#0C2619] transition-colors">
-            0{{ index + 1 }}
-          </span>
-          <img
-            :src="clinic.logo"
-            :alt="clinic.name"
-            class="max-w-[70%] max-h-[50%] object-contain grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-out"
-          />
-        </div>
-      </div>
-
     </div>
   </section>
 </template>
@@ -58,9 +40,8 @@
 <script setup>
 import { computed } from 'vue'
 import { useFetch } from '#imports'
-import { clinics } from '~/data/clinics'
 
-// Clínicas administradas desde /admin/paginas/clinicas-aliadas (misma clave de caché que la página /clinicas-aliadas).
+// La sección solo se muestra si hay clínicas creadas en el panel. Clínicas administradas desde /admin/paginas/clinicas-aliadas (misma clave de caché que la página /clinicas-aliadas).
 const { data } = await useFetch('/api/public/clinics', { key: 'clinics-public', default: () => ({ clinics: [], updatedAt: '' }) })
 const managed = computed(() => data.value?.clinics ?? [])
 </script>
