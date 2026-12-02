@@ -1,0 +1,34 @@
+# Contexto de la imagen del entorno de pruebas (Dockerfile). BuildKit usa este archivo automáticamente por llamarse <Dockerfile>.dockerignore.
+# Secretos y datos privados: nunca entran en la imagen.
+.env
+.env.*
+docker.env
+docker.env.*
+.data
+# Se generan dentro de la imagen
+node_modules
+.nuxt
+.output
+.output-uat-portable
+dist
+# Control de versiones y artefactos de despliegue/respaldo
+.git
+.gitignore
+*.tar.gz
+*.zip
+*.log
+scan-results.txt
+# No forman parte de la aplicación
+scratch
+scripts
+tests
+docs
+documentacion
+*.md
+# Esta configuración
+Dockerfile
+Dockerfile.dockerignore
+Dockerfile.local
+Dockerfile.local.dockerignore
+compose.yml
+compose.local.yml
