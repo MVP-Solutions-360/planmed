@@ -15,18 +15,18 @@ const C = await imp('shared/utils/aboutContent.ts')
 
 describe('datos de contacto oficiales', () => {
   test('celular, WhatsApp y correo', () => {
-    assert.equal(K.WHATSAPP_NUMBER, '573011409597')
-    assert.equal(K.WHATSAPP_DISPLAY, '301 140 9597')
-    assert.equal(K.WHATSAPP_URL, 'https://wa.me/573011409597')
+    assert.equal(K.WHATSAPP_NUMBER, '573188043382')
+    assert.equal(K.WHATSAPP_DISPLAY, '318 804 3382')
+    assert.equal(K.WHATSAPP_URL, 'https://wa.me/573188043382')
     assert.equal(K.CONTACT_EMAIL, 'planmedequipodetrabajo@gmail.com')
     assert.equal(K.CONTACT_MAILTO, 'mailto:planmedequipodetrabajo@gmail.com')
-    assert.equal(K.whatsappUrlWithText('Hola, ¿qué tal?'), 'https://wa.me/573011409597?text=Hola%2C%20%C2%BFqu%C3%A9%20tal%3F')
+    assert.equal(K.whatsappUrlWithText('Hola, ¿qué tal?'), 'https://wa.me/573188043382?text=Hola%2C%20%C2%BFqu%C3%A9%20tal%3F')
   })
 
   test('el contenido inicial de «Nosotros» coincide y su enlace de llamada es internacional', () => {
     const k = C.aboutDefaultContent().contact
     assert.equal(k.phone.replace(/\D/g, ''), K.WHATSAPP_NUMBER)
-    assert.equal(C.aboutPhoneHref(k.phone), 'tel:+573011409597')
+    assert.equal(C.aboutPhoneHref(k.phone), 'tel:+573188043382')
     assert.equal(k.email, K.CONTACT_EMAIL)
   })
 
@@ -59,7 +59,7 @@ describe('datos de contacto oficiales', () => {
     const bad = []
     const check = f => {
       const src = readFileSync(f, 'utf8')
-      if (/318[ .()-]*804[ .-]*3382|pqrs\.institucional/i.test(src)) bad.push(`${f}: dato anterior`)
+      if (/301[ .()-]*140[ .-]*9597|pqrs\.institucional/i.test(src)) bad.push(`${f}: dato anterior`)
       if (/wa\.me\/\d/.test(src)) bad.push(`${f}: enlace de WhatsApp escrito a mano`)
     }
     const walk = d => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (/\.(vue|ts|js)$/.test(n)) check(f) } }
