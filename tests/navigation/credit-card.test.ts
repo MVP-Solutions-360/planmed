@@ -24,12 +24,23 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
     assert.ok(existsSync(join(ROOT, 'pages/solicitud-tarjeta.vue')))
   })
 
-  test('la vista es solo maqueta: sin formularios ni envíos, sin indexar y con canonical', () => {
+  test('la vista incrusta el formulario real del CRM, sin recrear campos ni endpoints', () => {
+    assert.equal(K.CREDIT_CARD_FORM_URL, 'https://crm.pdtclientsolutions.com/credit-card/planmed')
     const page = read('pages/solicitud-tarjeta.vue')
-    assert.ok(page.includes('CREDIT_CARD_LABEL') && page.includes('data-testid="credit-card-coming-soon"'))
-    assert.ok(!/<form|<input|fetch\(|\$fetch|useFetch|v-html/.test(page))
-    assert.match(page, /robots: 'noindex, follow'/)
+    assert.ok(page.includes(':src="CREDIT_CARD_FORM_URL"') && page.includes('data-testid="credit-card-iframe"'))
+    assert.ok(!/<form|<input|<select|<textarea|fetch\(|\$fetch|useFetch|v-html|sandbox/.test(page), 'sin formularios paralelos, llamadas a API ni sandbox que rompa el envío')
+    assert.ok(/title="[^"]+"/.test(page.slice(page.indexOf('<iframe'))), 'iframe con título accesible')
+    assert.ok(!page.includes('Próximamente'), 'ya no es una maqueta')
     assert.match(page, /rel: 'canonical'/)
+    assert.ok(!/noindex/.test(page))
+  })
+
+  test('el iframe ocupa el ancho disponible, sin borde, con altura por ancho de pantalla', () => {
+    const page = read('pages/solicitud-tarjeta.vue')
+    const css = page.slice(page.indexOf('<style'))
+    assert.match(css, /\.card-frame \{[^}]*width: 100%;[^}]*border: 0;/)
+    assert.match(css, /min-width: 640px[^}]*height: 1250px/)
+    assert.match(css, /min-width: 1024px[^}]*height: 1120px/)
   })
 
   test('Financiación promociona el servicio con un enlace a la vista, dentro de la página que contiene #calculadora', () => {
