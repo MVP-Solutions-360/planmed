@@ -1,5 +1,5 @@
 // @ts-nocheck -- pruebas ejecutadas con Node (node:test); fuera del alcance del typecheck de Nuxt.
-// «Solicita tu tarjeta de crédito»: opción en el desplegable PLANMED, vista en maqueta y sección promocional en Financiación.
+// «Solicita tu tarjeta de crédito»: vista de uso interno (solo enlace directo) que incrusta el formulario del CRM.
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -16,11 +16,12 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
     assert.equal(K.CREDIT_CARD_LABEL, 'Solicita tu tarjeta de crédito')
   })
 
-  test('la opción está en el desplegable PLANMED (escritorio y móvil comparten planmedItems) y la vista existe', () => {
+  test('es de uso interno: ni el menú ni Financiación enlazan a la vista, pero la vista existe', () => {
     const nav = read('components/layout/Navbar.vue')
-    const items = nav.slice(nav.indexOf('const planmedItems = ['), nav.indexOf(']', nav.indexOf('const planmedItems = [')))
-    assert.ok(items.includes('to: CREDIT_CARD_PATH, label: CREDIT_CARD_LABEL'))
-    assert.ok(nav.includes("from '#shared/utils/creditCard'"))
+    assert.ok(!nav.includes('CREDIT_CARD') && !nav.includes('solicitud-tarjeta') && !nav.includes('creditCard'))
+    const fin = read('pages/financiacion.vue')
+    assert.ok(fin.includes('id="calculadora"'))
+    assert.ok(!fin.includes('credit-card') && !fin.includes('solicitud-tarjeta') && !fin.includes('CREDIT_CARD'))
     assert.ok(existsSync(join(ROOT, 'pages/solicitud-tarjeta.vue')))
   })
 
@@ -41,14 +42,6 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
     assert.match(css, /\.card-frame \{[^}]*width: 100%;[^}]*border: 0;/)
     assert.match(css, /min-width: 640px[^}]*height: 1250px/)
     assert.match(css, /min-width: 1024px[^}]*height: 1120px/)
-  })
-
-  test('Financiación promociona el servicio con un enlace a la vista, dentro de la página que contiene #calculadora', () => {
-    const fin = read('pages/financiacion.vue')
-    assert.ok(fin.includes('id="calculadora"'))
-    const promo = fin.slice(fin.indexOf('data-testid="credit-card-promo"'))
-    assert.ok(promo.includes(':to="CREDIT_CARD_PATH"') && promo.includes('data-testid="go-to-credit-card"'))
-    assert.ok(fin.indexOf('data-testid="credit-card-promo"') > fin.indexOf('<SimulatorPanel />'), 'después del simulador')
   })
 
   test('la guía del panel lista la vista como contenido fijo', async () => {

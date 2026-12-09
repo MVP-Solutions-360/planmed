@@ -154,7 +154,6 @@ import { publicTestimonialsService } from '~/services/PublicTestimonialsService'
 import { publicRecommendationsService } from '~/services/PublicRecommendationsService'
 import { publicProcedureService } from '~/services/PublicProcedureService'
 import { buildMenus, buildProcedureMenu } from '~/utils/navMenus'
-import { CREDIT_CARD_LABEL, CREDIT_CARD_PATH } from '#shared/utils/creditCard'
 
 const isMobileMenuOpen = ref(false)
 const openMenu = ref(null)
@@ -173,7 +172,6 @@ const planmedItems = [
   { to: '/servicios', label: 'Servicios' },
   { to: '/clinicas-aliadas', label: 'Clínicas aliadas' },
   { to: '/estudio-de-creditos', label: 'Estudio de créditos' },
-  { to: CREDIT_CARD_PATH, label: CREDIT_CARD_LABEL },
   { to: '/informacion-precontractual', label: 'Información precontractual y advertencias al consumidor' },
   { to: '/politica-datos-personales', label: 'Políticas y protección de datos personales' },
   { to: '/recursos', label: 'Recursos' }
