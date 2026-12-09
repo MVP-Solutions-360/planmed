@@ -55,6 +55,8 @@ export default defineNuxtConfig({
     valuationCc: '',
     referralTo: '',
     referralCc: '',
+    // Clave privada de Google Maps Platform (Places API New). Nunca exponer al navegador.
+    googleMapsApiKey: '',
     public: {
       appName: 'Planmed',
       localDomain: 'planmed.com.co',

@@ -54,23 +54,14 @@
         </div>
       </section>
 
-      <!-- Qué dicen -->
-      <section class="mb-20">
-        <p class="text-[11px] font-bold tracking-[0.15em] text-[#848484] uppercase mb-4">En sus palabras</p>
-        <h2 class="font-serif text-3xl md:text-4xl font-medium leading-tight text-black mb-10 max-w-3xl">¿Qué dicen nuestros pacientes?</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-          <blockquote v-for="q in quotes" :key="q" class="relative bg-white border border-[#e5e2e1] border-t-4 border-t-[#D3A76A] p-8 pt-12">
-            <span aria-hidden="true" class="absolute top-2 left-6 font-serif text-6xl leading-none text-[#D3A76A]">“</span>
-            <p class="font-serif text-xl leading-snug text-[#0C2619]">{{ q }}</p>
-          </blockquote>
-        </div>
-      </section>
+      <!-- Opiniones de Google Maps (única sección de opiniones de esta página) -->
+      <TestimonialsGoogleReviews />
 
       <!-- Especialistas -->
       <section class="bg-[#0C2619] text-white px-6 py-12 md:px-14 md:py-16">
         <p class="text-[11px] font-bold tracking-[0.15em] text-[#D3A76A] uppercase mb-4">Planmed</p>
         <h2 class="font-serif text-2xl md:text-4xl font-medium leading-tight max-w-3xl mb-5">Especialistas en crédito para cirugía plástica</h2>
-        <p class="text-white/80 font-light leading-relaxed max-w-3xl mb-8">Lo que nos diferencia es que no somos una clínica ni un banco: somos la entidad especializada en préstamos para cirugía plástica en Colombia. Financiamos más del 50% del valor total y ofrecemos planes de pago de hasta 72 meses.</p>
+        <p class="text-white/80 font-light leading-relaxed max-w-3xl mb-8">Lo que nos diferencia es que no somos una clínica ni un banco: somos la entidad especializada en préstamos para cirugía plástica en Colombia. Aplica términos y condiciones de aprobación.</p>
         <div class="flex flex-wrap gap-3">
           <NuxtLink to="/recursos" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase border border-white/40 text-white hover:bg-white hover:text-[#0C2619] transition-colors">Cómo funciona el crédito quirúrgico</NuxtLink>
           <NuxtLink to="/financiacion#calculadora" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">Agenda tu valoración gratuita</NuxtLink>
@@ -101,11 +92,6 @@ const highlights = [
   'Eran trabajadores independientes o extranjeros',
   'Necesitaban reconstruir su cuerpo tras una mala experiencia quirúrgica',
   'Querían cumplir un sueño postergado por años'
-]
-const quotes = [
-  'Planmed fue mi solución cuando nadie más me daba la oportunidad.',
-  'Gracias a la financiación pude hacerme la cirugía sin esperar años.',
-  'Después de una mala experiencia, ellos me guiaron con los mejores médicos y el apoyo que necesitaba.'
 ]
 
 const empty: TestimonialsContent = { visibility: { videos: true, beforeAfter: true }, videos: [], beforeAfter: [], instagram: [], referral: { title: '', content: '' } }
