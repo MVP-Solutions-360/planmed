@@ -195,6 +195,7 @@ export const GUIDE_FIXED_PAGES: { name: string, route: string, note: string }[] 
   { name: 'Servicios', route: '/servicios', note: 'Fijo; las preguntas frecuentes se editan en Nosotros.' },
   { name: 'Financiación y simulador', route: '/financiacion', note: 'Fijo; las preguntas frecuentes y el contacto se editan en Nosotros. El simulador usa la tasa de usura mensual que se configura en Configuración.' },
   { name: 'Estudio de créditos', route: '/estudio-de-creditos', note: 'Formulario maquetado (aún no funcional).' },
+  { name: 'Solicita tu tarjeta de crédito', route: '/tarjeta-de-credito', note: 'Vista en maqueta, sin contenido ni funcionalidad todavía.' },
   { name: 'Información precontractual', route: '/informacion-precontractual', note: 'Texto legal fijo.' },
   { name: 'Política de datos personales', route: '/politica-datos-personales', note: 'Texto y enlaces a PDF fijos.' },
   { name: 'Recursos', route: '/recursos', note: 'Documentos legales fijos, cada uno con su vista y su PDF.' }

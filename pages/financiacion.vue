@@ -80,6 +80,26 @@
         </div>
       </section>
 
+      <!-- Promoción: Solicita tu tarjeta de crédito (maqueta; enlaza a su vista) — crema, con tarjeta blanca y acento dorado -->
+      <section aria-labelledby="fin-tarjeta" class="band bg-[#fcf9f8]" data-testid="credit-card-promo">
+        <div class="inner">
+          <div class="promo">
+            <span class="promo-icon" aria-hidden="true">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+            </span>
+            <div class="promo-text">
+              <p class="eyebrow">Nuevo servicio</p>
+              <h2 id="fin-tarjeta" class="h2 uppercase">{{ CREDIT_CARD_LABEL }}</h2>
+              <p class="prose-p mt-3">Conoce nuestro nuevo servicio y solicita tu tarjeta de crédito.</p>
+            </div>
+            <NuxtLink :to="CREDIT_CARD_PATH" data-testid="go-to-credit-card" class="promo-cta">
+              Solicitar mi tarjeta
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </NuxtLink>
+          </div>
+        </div>
+      </section>
+
       <!-- 5 · Preguntas frecuentes (las mismas de /nosotros, administradas en /admin/nosotros) — verde, con el acordeón sobre tarjeta blanca -->
       <section v-if="faqs.length" aria-labelledby="fin-faq" class="band band-dark bg-[#0C2619]">
         <div class="inner max-w-3xl">
@@ -101,6 +121,7 @@
 import { computed } from 'vue'
 import { useFetch, useSeoMeta, useHead, useSiteConfig } from '#imports'
 import { aboutDefaultContent, aboutPublicView, aboutYoutubeEmbedUrl, type AboutContent } from '#shared/utils/aboutContent'
+import { CREDIT_CARD_LABEL, CREDIT_CARD_PATH } from '#shared/utils/creditCard'
 import { FINANCING_DESCRIPTION, FINANCING_PATH, FINANCING_SEO_TITLE, FINANCING_SUBTITLE, FINANCING_TITLE, financingStructuredData } from '#shared/utils/financingSeo'
 
 const steps = [
@@ -146,6 +167,13 @@ useHead({
 .h3 { font-size: .875rem; font-weight: 700; letter-spacing: .12em; color: #4c4546; margin-top: .25rem; }
 .step-n { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: #D3A76A; margin-bottom: .5rem; }
 .icon { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin-top: 1rem; border: 1.5px solid #D3A76A; border-radius: 9999px; color: #0C2619; }
+.promo { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; padding: 2.5rem 1.5rem; background: #fff; border: 1px solid #e5e2e1; border-left: 6px solid #D3A76A; box-shadow: 0 10px 30px rgb(0 0 0 / .05); }
+@media (min-width: 768px) { .promo { flex-direction: row; text-align: left; padding: 2.5rem 3rem; gap: 2rem; } .promo-text { flex: 1; } }
+.promo-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 4rem; height: 4rem; border: 1.5px solid #D3A76A; border-radius: 9999px; color: #0C2619; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #D3A76A; text-transform: uppercase; margin-bottom: .5rem; }
+.promo-cta { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; flex: none; min-height: 48px; padding: 1rem 2rem; background: #0C2619; color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; transition: background-color .2s; }
+.promo-cta:hover { background: #153a28; }
+.promo-cta:focus-visible { outline: 2px solid #D3A76A; outline-offset: 2px; }
 .prose-p { color: #4b5563; font-weight: 300; font-size: 1rem; line-height: 1.7; }
 .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; box-shadow: 0 0 0 1px rgb(211 167 106 / .3); }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
