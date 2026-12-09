@@ -1,6 +1,6 @@
 <template>
   <!-- La sección solo se muestra si hay clínicas creadas en el panel administrativo -->
-  <section v-if="managed.length" class="py-24 md:py-32 px-6 bg-[#fcf9f8] border-t border-[#e5e2e1]">
+  <section v-if="managed.length" class="py-24 md:py-32 px-6 bg-[#fcf9f8] border-t border-[#e5e2e1]" data-testid="home-clinics-section">
     <div class="max-w-[1200px] mx-auto">
       
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-16 md:mb-24">
