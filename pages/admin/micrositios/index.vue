@@ -66,8 +66,8 @@
               </td>
               <td class="p-4">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs text-gray-500 font-mono line-clamp-1 max-w-[260px]" :title="prpService.publicPath(item.slug)">{{ prpService.publicPath(item.slug) }}</span>
-                  <button @click="copyLink(item.slug)" class="p-1.5 text-gray-400 hover:text-[#0C2619] transition-colors bg-gray-50 hover:bg-gray-100 rounded-lg shrink-0" title="Copiar enlace">
+                  <span class="text-xs text-gray-500 font-mono line-clamp-1 max-w-[260px]" :title="micrositeShortPath(item.slug)">{{ micrositeShortPath(item.slug) }}</span>
+                  <button @click="copyLink(item.slug)" class="p-1.5 text-gray-400 hover:text-[#0C2619] transition-colors bg-gray-50 hover:bg-gray-100 rounded-lg shrink-0" title="Copiar enlace corto">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                   </button>
                 </div>
@@ -116,6 +116,7 @@
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useHead, useAsyncData } from '#imports'
 import { prpService } from '~/services/PrpService'
+import { micrositeShortPath } from '#shared/utils/shortLink'
 import type { Prp, PrpPage } from '~/types/prp'
 import { authService } from '~/services/AuthService'
 
@@ -172,10 +173,10 @@ const lastPage = computed(() => data.value?.lastPage ?? 1)
 const total = computed(() => data.value?.total ?? 0)
 
 async function copyLink(slug: string) {
-  const url = `${window.location.origin}${prpService.publicPath(slug)}`
+  const url = `${window.location.origin}${micrositeShortPath(slug)}`
   try {
     await navigator.clipboard.writeText(url)
-    notify.success('Enlace copiado')
+    notify.success('Enlace corto copiado')
   } catch {
     notify.error(`No se pudo copiar el enlace automáticamente. Cópialo manualmente: ${url}`)
   }

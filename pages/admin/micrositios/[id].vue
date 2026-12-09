@@ -82,8 +82,8 @@
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-8">
           <h3 class="text-xs font-bold tracking-widest text-[#0C2619] uppercase mb-6 border-b border-gray-100 pb-4">Enlace público</h3>
           <div v-if="previewSlug" class="flex items-center gap-2">
-            <span class="flex-grow text-xs text-gray-700 font-mono break-all bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{{ prpService.publicPath(previewSlug) }}</span>
-            <button type="button" @click="copyLink" class="p-2 text-gray-400 hover:text-[#0C2619] transition-colors bg-gray-50 hover:bg-gray-100 rounded-lg shrink-0" title="Copiar enlace">
+            <span class="flex-grow text-xs text-gray-700 font-mono break-all bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{{ micrositeShortPath(previewSlug) }}</span>
+            <button type="button" @click="copyLink" class="p-2 text-gray-400 hover:text-[#0C2619] transition-colors bg-gray-50 hover:bg-gray-100 rounded-lg shrink-0" title="Copiar enlace corto">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
             </button>
           </div>
@@ -99,6 +99,7 @@
 import { ref, computed, reactive, watch, onMounted } from 'vue'
 import { useRoute, useRouter, useHead } from '#imports'
 import { prpService } from '~/services/PrpService'
+import { micrositeShortPath } from '#shared/utils/shortLink'
 import { PrpError, type PrpFieldErrors } from '~/types/prp'
 import { authService } from '~/services/AuthService'
 
@@ -188,10 +189,10 @@ onMounted(async () => {
 })
 
 async function copyLink() {
-  const url = `${window.location.origin}${prpService.publicPath(previewSlug.value)}`
+  const url = `${window.location.origin}${micrositeShortPath(previewSlug.value)}`
   try {
     await navigator.clipboard.writeText(url)
-    notify.success('Enlace copiado')
+    notify.success('Enlace corto copiado')
   } catch {
     notify.error(`No se pudo copiar el enlace automáticamente. Cópialo manualmente: ${url}`)
   }

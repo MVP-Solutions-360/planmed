@@ -19,6 +19,8 @@
           </p>
           <h1 class="font-serif text-[34px] md:text-[54px] font-medium leading-[1.08] tracking-[-0.02em]">{{ procedure.name }}</h1>
           <p v-if="procedure.shortDescription" class="mt-6 text-white/70 font-light text-lg max-w-2xl mx-auto leading-relaxed">{{ procedure.shortDescription }}</p>
+          <!-- Compartir: Hub no genera enlaces cortos de procedimientos; se usa el propio de la web (/p/<código>). -->
+          <CommonShareActions :title="procedure.name" :short-url="shortUrl" :path="`/procedimientos/${procedure.slug}`" tone="dark" class="mt-8" />
         </div>
       </div>
     </header>
@@ -128,7 +130,8 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useSeoMeta, createError } from '#imports'
+import { useSeoMeta, createError, useSiteConfig } from '#imports'
+import { contentShortUrl } from '#shared/utils/shortLink'
 import { useAsyncData } from '#imports'
 import { publicProcedureService } from '~/services/PublicProcedureService'
 
@@ -153,6 +156,9 @@ if (!procedure.value) {
     fatal: true
   })
 }
+
+// Enlace corto propio del procedimiento (/p/<código>); solo existe si el procedimiento cargó, es decir, si es público.
+const shortUrl = contentShortUrl(String(useSiteConfig().url ?? ''), 'p', String(procedure.value.slug ?? route.params.slug))
 
 // Galería: el detalle de Hub trae `galeria` como lista de URLs (se aceptan también objetos { url }); se descartan valores vacíos.
 const galleryImages = computed(() => (procedure.value?.galeria ?? [])

@@ -21,7 +21,7 @@
           <p v-if="subtitle" class="mt-6 text-white/70 font-light text-lg max-w-2xl mx-auto leading-relaxed">{{ subtitle }}</p>
           <p v-if="article.author" class="mt-4 text-[11px] font-bold tracking-[0.2em] text-white/50 uppercase">Por {{ article.author }}</p>
           <!-- Compartir: las noticias no tienen enlace corto en Hub, por lo que se comparte la URL pública de la noticia. -->
-          <CommonShareActions :title="article.title" :path="`/noticias/${slug}`" tone="dark" class="mt-8" />
+          <CommonShareActions :title="article.title" :short-url="shortUrl" :path="`/noticias/${slug}`" tone="dark" class="mt-8" />
         </div>
       </div>
     </header>
@@ -68,7 +68,8 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute, useSeoMeta, createError, useAsyncData } from '#imports'
+import { useRoute, useSeoMeta, createError, useAsyncData, useSiteConfig } from '#imports'
+import { contentShortUrl } from '#shared/utils/shortLink'
 import { publicNewsService } from '~/services/PublicNewsService'
 import { richHtmlToText } from '~/utils/richText'
 
@@ -100,6 +101,9 @@ const publishedLabel = article.value.publishedAt
   ? new Date(article.value.publishedAt).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })
   : ''
 const subtitle = richHtmlToText(article.value.excerpt)
+
+// Enlace corto propio de la noticia (/n/<código>); solo existe si la noticia cargó, es decir, si es pública.
+const shortUrl = contentShortUrl(String(useSiteConfig().url ?? ''), 'n', slug)
 
 // SEO
 useSeoMeta({
