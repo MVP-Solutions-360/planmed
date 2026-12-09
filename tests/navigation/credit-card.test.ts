@@ -12,7 +12,7 @@ const K = await import(pathToFileURL(join(ROOT, 'shared/utils/creditCard.ts')).h
 
 describe('Solicita tu tarjeta de crédito (maqueta)', () => {
   test('ruta y texto oficiales', () => {
-    assert.equal(K.CREDIT_CARD_PATH, '/tarjeta-de-credito')
+    assert.equal(K.CREDIT_CARD_PATH, '/solicitud-tarjeta')
     assert.equal(K.CREDIT_CARD_LABEL, 'Solicita tu tarjeta de crédito')
   })
 
@@ -21,11 +21,11 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
     const items = nav.slice(nav.indexOf('const planmedItems = ['), nav.indexOf(']', nav.indexOf('const planmedItems = [')))
     assert.ok(items.includes('to: CREDIT_CARD_PATH, label: CREDIT_CARD_LABEL'))
     assert.ok(nav.includes("from '#shared/utils/creditCard'"))
-    assert.ok(existsSync(join(ROOT, 'pages/tarjeta-de-credito.vue')))
+    assert.ok(existsSync(join(ROOT, 'pages/solicitud-tarjeta.vue')))
   })
 
   test('la vista es solo maqueta: sin formularios ni envíos, sin indexar y con canonical', () => {
-    const page = read('pages/tarjeta-de-credito.vue')
+    const page = read('pages/solicitud-tarjeta.vue')
     assert.ok(page.includes('CREDIT_CARD_LABEL') && page.includes('data-testid="credit-card-coming-soon"'))
     assert.ok(!/<form|<input|fetch\(|\$fetch|useFetch|v-html/.test(page))
     assert.match(page, /robots: 'noindex, follow'/)
@@ -42,6 +42,6 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
 
   test('la guía del panel lista la vista como contenido fijo', async () => {
     const G = await import(pathToFileURL(join(ROOT, 'utils/adminGuide.ts')).href)
-    assert.ok(G.GUIDE_FIXED_PAGES.some(p => p.route === '/tarjeta-de-credito'))
+    assert.ok(G.GUIDE_FIXED_PAGES.some(p => p.route === '/solicitud-tarjeta'))
   })
 })
