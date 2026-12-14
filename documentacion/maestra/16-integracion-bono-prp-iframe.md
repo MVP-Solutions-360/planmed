@@ -88,3 +88,24 @@ Conclusión: **no hay bloqueo de CSP ni de X-Frame-Options conocido** para incru
 - [ ] Búsqueda y referidos probados con un código autorizado.
 - [ ] Alturas revisadas con resultados reales.
 - [ ] Decidir si la página va en el menú.
+
+## 8. Punto de partida en Crediestética (revisado, sin modificar nada allí)
+
+El repositorio de Crediestética comparte la estructura de Planmed, así que la integración es una copia con tres ajustes.
+
+| Elemento | En Crediestética (verificado) |
+|---|---|
+| Contenedor de página | `components/site/PageShell.vue` → `<SitePageShell>` (igual que en Planmed) |
+| Constantes compartidas | `shared/utils/` (ya tiene `creditCard.ts` y `creditStudy.ts`; **no** hay `bonoPrp.ts`) |
+| Patrón a seguir | `pages/solicitud-tarjeta.vue` (también incrusta un formulario externo por iframe, con título «… Crediestética») |
+| Ruta `/bono-prp` | No existe; no choca con `pages/prp/` (micrositios, rutas `/prp/**`) |
+| Pruebas | Misma carpeta de pruebas y mismo `harness`: copiar `tests/navigation/bono-prp.test.ts` y ajustar |
+
+Archivos a llevar (de Planmed a Crediestética):
+
+1. `shared/utils/bonoPrp.ts` → cambiar **`BONO_PRP_APP_URL`** por la URL confirmada para Crediestética (sección 6, paso 1) y revisar `BONO_PRP_TITLE`.
+2. `pages/bono-prp.vue` → cambiar el sufijo «| Planmed» del título y el `title` del iframe («Bono PRP - Crediestética»).
+3. `tests/navigation/bono-prp.test.ts` → ajustar el título del iframe y la URL esperados.
+4. Esta guía → renumerarla en la documentación de Crediestética.
+
+Lo único que **no** se copia a ciegas es la URL de la aplicación: si Crediestética usa otra instancia o configuración comercial, las cabeceras de embedding de esa instancia deben leerse de nuevo (sección 4).
