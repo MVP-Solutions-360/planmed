@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1
-# Planmed · imagen del entorno de PRUEBAS (UAT). Mismo enfoque que Crediestética: la imagen COMPILA dentro de Docker (`npm ci` + `npm run build`) y la
+# Planmed · imagen de la aplicación (PD y pruebas: la MISMA imagen, solo cambia el `.env` que recibe el contenedor). Mismo enfoque que Crediestética: la imagen COMPILA dentro de Docker (`npm ci` + `npm run build`) y la
 # etapa final ejecuta exactamente ese artefacto, sin depender de un `.output/` generado a mano en el disco.
 #
 # El build NO necesita variables de entorno: toda la configuración se lee con `useRuntimeConfig()` en ejecución (NUXT_*). Ningún secreto entra en la
 # imagen (ni por ARG/ENV ni por COPY: el contexto excluye `.env*`, ver Dockerfile.dockerignore). Las variables se entregan al contenedor con `env_file`.
+# PRODUCCIÓN: partir de `.env.production.example` (NUXT_WELLEZY_API_BASE_URL=https://wellezyhub.com/api, NUNCA localhost). Guía: documentacion/documentacion-maestra-planmed/21-despliegue-docker-pd.md
 
 ARG NODE_IMAGE=node:22.23.3-bookworm-slim
 

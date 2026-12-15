@@ -1,0 +1,32 @@
+services:
+  planmed:
+    image: planmed-web:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: planmed-web
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: 3000
+      NUXT_PLANMED_CONTENT_DIR: /app/.data/planmed-content
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./contenido:/app/.data/planmed-content
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
