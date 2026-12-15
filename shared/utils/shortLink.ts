@@ -48,3 +48,12 @@ export function micrositeShortUrl(origin: string, slug: string): string | null {
   const base = cleanOrigin(origin)
   return base && SHORT_SLUG_RE.test(slug ?? '') ? `${base}${micrositeShortPath(slug)}` : null
 }
+
+/** Ruta corta fija del botón «Escribir una opinión» de /testimonios: /comentarios. Redirige al formulario de opinión de Google (server/routes/comentarios.get.ts). */
+export const REVIEW_SHORT_PATH = '/comentarios'
+
+/** URL absoluta del enlace corto de «Escribir una opinión» (<origen>/comentarios); null si el origen no es válido. */
+export function reviewShortUrl(origin: string): string | null {
+  const base = cleanOrigin(origin)
+  return base ? `${base}${REVIEW_SHORT_PATH}` : null
+}

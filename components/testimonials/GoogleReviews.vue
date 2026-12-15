@@ -7,8 +7,13 @@
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-8 mb-6">
       <h2 id="google-reviews-title" class="font-serif text-3xl md:text-4xl font-medium leading-tight text-black max-w-3xl">Opiniones de nuestros clientes</h2>
       <div class="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap gap-3 lg:shrink-0" data-testid="google-reviews-actions-top">
-        <a :href="GOOGLE_WRITE_REVIEW_URL" target="_blank" rel="noopener noreferrer" data-testid="google-write-review-top"
+        <!-- Enlace corto propio (/comentarios, ver server/routes/comentarios.get.ts): no depende de que Google responda y lleva al formulario de opinión de la ficha de Planmed. -->
+        <a :href="REVIEW_SHORT_PATH" target="_blank" rel="noopener noreferrer" data-testid="google-write-review-top"
           class="px-6 py-3 text-center text-[11px] font-bold tracking-[0.15em] uppercase bg-[#0C2619] text-white border border-[#0C2619] hover:bg-[#153a28] transition-colors">Escribir una opinión</a>
+        <!-- Copiar el enlace corto (/comentarios) para compartirlo por otros canales. Requiere JavaScript; el enlace de arriba funciona sin él. -->
+        <button type="button" data-testid="google-copy-review-link" :aria-label="copyAria" @click="copyReviewLink"
+          class="px-6 py-3 text-center text-[11px] font-bold tracking-[0.15em] uppercase border border-[#0C2619] text-[#0C2619] hover:bg-[#0C2619] hover:text-white transition-colors">{{ copyLabel }}</button>
+        <span class="sr-only" role="status" aria-live="polite" data-testid="google-copy-status">{{ copyStatus }}</span>
         <a v-if="data?.mapsUrl" :href="data.mapsUrl" target="_blank" rel="noopener noreferrer" data-testid="google-view-maps-top"
           class="px-6 py-3 text-center text-[11px] font-bold tracking-[0.15em] uppercase border border-[#0C2619] text-[#0C2619] hover:bg-[#0C2619] hover:text-white transition-colors">Ver en <span translate="no">Google Maps</span></a>
       </div>
@@ -77,7 +82,7 @@
 
     <!-- Acciones (enlaces fijos: no dependen de que Google responda) -->
     <div class="mt-8 flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap gap-3">
-      <a :href="GOOGLE_WRITE_REVIEW_URL" target="_blank" rel="noopener noreferrer" data-testid="google-write-review"
+      <a :href="REVIEW_SHORT_PATH" target="_blank" rel="noopener noreferrer" data-testid="google-write-review"
         class="px-6 py-3 text-center text-[11px] font-bold tracking-[0.15em] uppercase bg-[#0C2619] text-white border border-[#0C2619] hover:bg-[#153a28] transition-colors">Escribir una opinión</a>
       <a v-if="data?.mapsUrl" :href="data.mapsUrl" target="_blank" rel="noopener noreferrer" data-testid="google-view-maps"
         class="px-6 py-3 text-center text-[11px] font-bold tracking-[0.15em] uppercase border border-[#0C2619] text-[#0C2619] hover:bg-[#0C2619] hover:text-white transition-colors">Ver en <span translate="no">Google Maps</span></a>
@@ -87,7 +92,9 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { GOOGLE_WRITE_REVIEW_URL, type GoogleReviewsResult } from '#shared/utils/googleReviews'
+import { useSiteConfig } from '#imports'
+import type { GoogleReviewsResult } from '#shared/utils/googleReviews'
+import { REVIEW_SHORT_PATH, reviewShortUrl } from '#shared/utils/shortLink'
 
 type State = 'idle' | 'loading' | 'ok' | 'empty' | 'error' | 'config'
 
@@ -129,5 +136,41 @@ onMounted(() => {
   observer = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) start() }, { rootMargin: '200px' })
   observer.observe(root.value)
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => { observer?.disconnect(); if (copyTimer) clearTimeout(copyTimer) })
+
+// Copiar el enlace corto de «Escribir una opinión» (<sitio>/comentarios): API moderna, método clásico como respaldo y aviso visible/accesible si ninguno funciona.
+const siteOrigin = String(useSiteConfig().url ?? '')
+const copyState = ref<'idle' | 'copied' | 'failed'>('idle')
+let copyTimer: ReturnType<typeof setTimeout> | null = null
+const copyLabel = computed(() => (copyState.value === 'copied' ? '¡Enlace copiado!' : copyState.value === 'failed' ? 'No se pudo copiar' : 'Copiar enlace'))
+const copyAria = computed(() => (copyState.value === 'idle' ? 'Copiar enlace corto para escribir una opinión en Google' : copyLabel.value))
+const copyStatus = computed(() => (copyState.value === 'copied' ? 'Enlace corto copiado' : copyState.value === 'failed' ? 'No se pudo copiar el enlace automáticamente' : ''))
+
+function flashCopy(next: 'copied' | 'failed') {
+  copyState.value = next
+  if (copyTimer) clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => { copyState.value = 'idle' }, 3500)
+}
+
+async function copyReviewLink() {
+  // El dominio desde el que se visita la página (el enlace /comentarios existe donde esté publicada esta versión); el configurado solo es respaldo.
+  const url = reviewShortUrl(window.location.origin) ?? reviewShortUrl(siteOrigin)
+  if (!url) return flashCopy('failed')
+  try {
+    await navigator.clipboard.writeText(url)
+    return flashCopy('copied')
+  } catch { /* se prueba el método clásico */ }
+  try {
+    const area = document.createElement('textarea')
+    area.value = url
+    area.setAttribute('readonly', '')
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;'
+    document.body.appendChild(area)
+    area.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(area)
+    if (ok) return flashCopy('copied')
+  } catch { /* sin permiso */ }
+  flashCopy('failed')
+}
 </script>

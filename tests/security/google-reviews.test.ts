@@ -224,8 +224,8 @@ describe('configuración, seguridad y página /testimonios', () => {
   })
   test('componente: enlaces exactos, estados, atribución a Google y sin opiniones ficticias', () => {
     const c = read('components/testimonials/GoogleReviews.vue')
-    assert.match(c, /:href="GOOGLE_WRITE_REVIEW_URL"/)
-    assert.match(c, /import \{[^}]*GOOGLE_WRITE_REVIEW_URL[^}]*\} from '#shared\/utils\/googleReviews'/)
+    assert.match(c, /:href="REVIEW_SHORT_PATH"/)
+    assert.match(c, /import \{[^}]*REVIEW_SHORT_PATH[^}]*\} from '#shared\/utils\/shortLink'/)
     assert.match(c, /Opiniones de nuestros clientes/)
     assert.match(c, /Escribir una opinión/)
     assert.match(c, /Ver en <span translate="no">Google Maps<\/span>/)
@@ -354,5 +354,46 @@ describe('atribución de Google Maps (política de Places API)', () => {
     for (const attrs of atribucion) assert.match(attrs, /text-\[#5E5E5E\]/, 'color de texto permitido por Google')
     // La cabecera se pone en mayúsculas por CSS: la atribución lo neutraliza y no baja de 12 px.
     assert.ok(atribucion.some(a => /normal-case/.test(a) && /text-xs/.test(a)))
+  })
+})
+
+describe('enlace corto /comentarios y botón «Copiar enlace»', () => {
+  const c = () => read('components/testimonials/GoogleReviews.vue')
+  test('la ruta corta es /comentarios, igual que en Crediestética, y el destino está en un solo lugar', async () => {
+    const S = await import(fileUrl('shared/utils/shortLink.ts'))
+    assert.equal(S.REVIEW_SHORT_PATH, '/comentarios')
+    const route = read('server/routes/comentarios.get.ts')
+    assert.ok(route.includes('GOOGLE_WRITE_REVIEW_URL') && route.includes("'#shared/utils/googleReviews'"))
+  })
+  test('/comentarios responde 302 al enlace oficial de Planmed, sin caché', async () => {
+    const g = globalThis
+    const headers = {}
+    g.defineEventHandler = fn => fn
+    g.setHeader = (_e, k, v) => { headers[k] = v }
+    g.sendRedirect = (_e, to, code) => ({ to, code })
+    const handler = (await import(fileUrl('server/routes/comentarios.get.ts'))).default
+    assert.deepEqual(handler({}), { to: 'https://g.page/r/CWHJ1fG34aHEEAE/review', code: 302 })
+    assert.equal(headers['Cache-Control'], 'no-store')
+  })
+  test('los dos botones «Escribir una opinión» usan el enlace corto, en pestaña nueva y con atributos de seguridad', () => {
+    for (const id of ['google-write-review-top', 'google-write-review']) {
+      const tag = c().match(new RegExp(`<a :href="REVIEW_SHORT_PATH"[^>]*data-testid="${id}"[^>]*>`))
+      assert.ok(tag, id)
+      assert.match(tag[0], /target="_blank"/); assert.match(tag[0], /rel="noopener noreferrer"/)
+    }
+  })
+  test('«Copiar enlace» copia <sitio>/comentarios (nunca el destino externo), con aviso accesible y respaldo clásico', async () => {
+    const S = await import(fileUrl('shared/utils/shortLink.ts'))
+    assert.equal(S.reviewShortUrl('https://planmed.com.co/'), 'https://planmed.com.co/comentarios')
+    assert.equal(S.reviewShortUrl('https://planmed.com.co'), 'https://planmed.com.co/comentarios')
+    assert.equal(S.reviewShortUrl(''), null)
+    const src = c()
+    assert.match(src, /data-testid="google-copy-review-link"/)
+    assert.match(src, /reviewShortUrl\(window\.location\.origin\)/)
+    assert.match(src, /navigator\.clipboard\.writeText\(url\)/)
+    assert.match(src, /document\.execCommand\('copy'\)/)
+    assert.match(src, /role="status" aria-live="polite" data-testid="google-copy-status"/)
+    assert.ok(!/clipboard\.writeText\(GOOGLE_WRITE_REVIEW_URL/.test(src), 'no copia el destino externo')
+    assert.match(src, /Copiar enlace/)
   })
 })
