@@ -112,10 +112,22 @@ import HomeValueProposition from '~/components/home/ValueProposition.vue'
 import HomeProceduresSection from '~/components/home/ProceduresSection.vue'
 import HomeHowItWorksSection from '~/components/home/HowItWorksSection.vue'
 import HomeClinicsSection from '~/components/home/ClinicsSection.vue'
+import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION, homeStructuredData } from '#shared/utils/seoSite'
+import { WHATSAPP_NUMBER, INSTAGRAM_URL, MESSENGER_URL } from '#shared/utils/contact'
 
+const origin = String(useSiteConfig().url ?? '').replace(/\/+$/, '')
 useSeoMeta({
-  title: 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS | PLANMED',
-  ogTitle: 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS | PLANMED',
-  description: 'Financiamos desde el 50% hasta el 100% de tu procedimiento médico o estético directamente.',
+  title: HOME_SEO_TITLE,
+  ogTitle: HOME_SEO_TITLE,
+  description: HOME_SEO_DESCRIPTION,
+  ogDescription: HOME_SEO_DESCRIPTION,
+  ogType: 'website',
+  ogUrl: `${origin}/`,
+  ogLocale: 'es_CO',
+  ogSiteName: 'Planmed'
+})
+useHead({
+  link: [{ rel: 'canonical', href: `${origin}/` }],
+  script: [{ type: 'application/ld+json', innerHTML: homeStructuredData({ origin, telephone: `+${WHATSAPP_NUMBER}`, sameAs: [INSTAGRAM_URL, MESSENGER_URL], logoPath: '/images/branding/logo_fondo_transparente.png' }) }]
 })
 </script>

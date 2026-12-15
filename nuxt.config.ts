@@ -83,7 +83,9 @@ export default defineNuxtConfig({
   },
   // El sitemap solo lista páginas públicas: el panel (/admin/**) no debe ofrecerse a los buscadores.
   sitemap: {
-    exclude: ['/admin', '/admin/**']
+    exclude: ['/admin', '/admin/**', '/financiacion-cirugia-plastica/barranquilla'],
+    // Procedimientos, noticias y páginas por ciudad (rutas dinámicas que el módulo no descubre solo).
+    sources: ['/api/__sitemap__/urls']
   },
   app: {
     head: {
@@ -116,6 +118,7 @@ export default defineNuxtConfig({
     '/procedimientos/**': { ssr: true },
     '/prp/**': { ssr: true },
     '/casos-clinicos/**': { ssr: true },
-    '/clinicas/**': { ssr: true }
+    '/clinicas/**': { ssr: true },
+    '/financiacion-cirugia-plastica/**': { ssr: true }
   }
 })
