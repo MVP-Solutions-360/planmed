@@ -42,5 +42,5 @@ export function websiteNode(origin: string): Record<string, unknown> {
 export const homeStructuredData = (input: OrganizationInput): string => ldJson([organizationNode(input), websiteNode(input.origin)])
 
 // Título SEO obligatorio (documentacion/documentacion-maestra-planmed/15-regla-seo-titulo-obligatorio.md): valor exacto, sin marca ni sufijos.
-export const HOME_SEO_TITLE = 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN'
+export const HOME_SEO_TITLE = 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED'
 export const HOME_SEO_DESCRIPTION = 'Planmed financia tu cirugía plástica en Medellín, Cali y Barranquilla: asesoría, estudio de crédito y desembolso a la clínica aliada. Conoce procedimientos y requisitos.'

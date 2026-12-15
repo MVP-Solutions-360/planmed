@@ -1,7 +1,7 @@
 # Regla de negocio SEO obligatoria — título principal
 
 **Estado:** documentada, **NO implementada** (2026-10-20). Esperando aprobación. No se cambió código, configuración ni metadatos.
-**Valor obligatorio (exacto):** `FINANCIACION DE CIRUGIAS PLASTICAS` — mayúsculas, sin tildes, sin marca, sin sufijos, sin traducción (34 caracteres).
+**Valor obligatorio (exacto):** `FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED` — mayúsculas, sin tildes, sin marca, sin sufijos, sin traducción (34 caracteres).
 **Aplica a:** Planmed y Crediestética, de forma permanente durante la adaptación de Crediestética al modelo de Planmed.
 
 ## 1. Alcance y distinciones
@@ -63,7 +63,7 @@ Los títulos salen de `i18n/locales/{es,en,pt}.json` (`seo.*`) mediante `useSeoM
 5. **Prueba existente de Planmed** (`tests/seo/financing.test.ts`): su aserción contradice la regla; se reescribiría.
 
 ## 6. Plan de aplicación (tras aprobación)
-1. **Fuente única de verdad** por repositorio: constante `SEO_TITLE = 'FINANCIACION DE CIRUGIAS PLASTICAS'` en un módulo puro (`shared/utils/seoTitle.ts`, admitido por Nuxt 4 en ambos) y un helper `usePublicSeoTitle()` que fija `title`, `ogTitle` y `twitterTitle`.
+1. **Fuente única de verdad** por repositorio: constante `SEO_TITLE = 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED'` en un módulo puro (`shared/utils/seoTitle.ts`, admitido por Nuxt 4 en ambos) y un helper `usePublicSeoTitle()` que fija `title`, `ogTitle` y `twitterTitle`.
 2. **Sustituir** en cada página pública los títulos propios por el helper; conservar `description`, `ogDescription`, canonical, imágenes y H1 específicos.
 3. **Valor global por defecto** (`app.head.title`) igual a la constante, sin `titleTemplate`.
 4. **Crediestética:** retirar o neutralizar las claves `seo.*_title`/`*_ogTitle` en los tres idiomas y aplicar la decisión 2 al `meta_title`.
@@ -74,7 +74,7 @@ Los títulos salen de `i18n/locales/{es,en,pt}.json` (`seo.*`) mediante `useSeoM
 ## 7. Plan de pruebas automatizadas
 | Nivel | Qué comprueba | Dónde |
 |---|---|---|
-| Unitaria | la constante es exactamente `FINANCIACION DE CIRUGIAS PLASTICAS` (ASCII, mayúsculas, sin espacios extra) | `tests/seo/seo-title.test.ts` en cada repo |
+| Unitaria | la constante es exactamente `FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED` (ASCII, mayúsculas, sin espacios extra) | `tests/seo/seo-title.test.ts` en cada repo |
 | Estática | ninguna página pública declara `title:`/`ogTitle:` con literales ni claves i18n, solo el helper; las excepciones (admin, login, error) están en una lista explícita; no hay `titleTemplate` ni `app.head.title` distinto | misma prueba (lectura de `pages/**`, `components/**`, `nuxt.config.ts`) |
 | Locales | (Crediestética) ningún `seo.*` de ningún idioma contiene títulos | misma prueba |
 | Renderizada | para cada ruta pública, con el servidor en un entorno de prueba (Planmed: Hub simulado existente; Crediestética: Hub simulado y base aislada), el HTML final tiene un único `<title>` y un `og:title` iguales a la constante, también en `/en` y `/pt` | prueba de integración sobre el HTML servido |

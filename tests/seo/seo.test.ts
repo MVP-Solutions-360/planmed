@@ -22,7 +22,7 @@ describe('datos estructurados', () => {
     assert.ok(!raw.includes('aggregateRating') && !raw.includes('"address"'))
   })
   test('el título de la portada es el valor exacto de la regla SEO obligatoria', () => {
-    assert.equal(S.HOME_SEO_TITLE, 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN')
+    assert.equal(S.HOME_SEO_TITLE, 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED')
   })
   test('el JSON-LD escapa «<»', () => {
     assert.ok(!S.ldJson([{ name: '</script>' }]).includes('</script>'))
