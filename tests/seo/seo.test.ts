@@ -37,8 +37,12 @@ describe('datos estructurados', () => {
 })
 
 describe('páginas por ciudad', () => {
-  test('Medellín y Cali son indexables; Barranquilla no hasta confirmar clínicas', () => {
-    assert.deepEqual(C.indexableCityPaths(), ['/financiacion-cirugia-plastica/medellin', '/financiacion-cirugia-plastica/cali'])
+  test('Medellín, Cali y Barranquilla son indexables', () => {
+    assert.deepEqual(C.indexableCityPaths(), ['/financiacion-cirugia-plastica/medellin', '/financiacion-cirugia-plastica/cali', '/financiacion-cirugia-plastica/barranquilla'])
+  })
+  test('no se nombra ninguna clínica ni se enlaza a /clinicas-aliadas (decisión de negocio)', () => {
+    const all = JSON.stringify(C.CITY_PAGES) + JSON.stringify(C.CITY_STEPS) + C.CITY_LEGAL_NOTE + readFileSync(join(ROOT, 'public/llms.txt'), 'utf8') + readFileSync(join(ROOT, 'pages/financiacion-cirugia-plastica/[ciudad].vue'), 'utf8')
+    for (const t of ['Láser', 'Laser', 'Poblado', 'Pielis', 'Especialistas', 'clinicas-aliadas', 'Clínicas aliadas']) assert.ok(!all.includes(t), t)
   })
   test('ninguna ciudad afirma porcentajes de financiación ni «sin cuota inicial»', () => {
     const all = JSON.stringify(C.CITY_PAGES) + JSON.stringify(C.CITY_STEPS) + C.CITY_LEGAL_NOTE
@@ -51,10 +55,11 @@ describe('páginas por ciudad', () => {
       assert.ok(c.description.length <= 170, c.description)
     }
   })
-  test('el contenido de Medellín y Cali es distinto (no son copias)', () => {
-    const [m, k] = C.CITY_PAGES
-    assert.notEqual(m.intro.join(), k.intro.join())
-    assert.notDeepEqual(m.clinics, k.clinics)
+  test('el contenido de las tres ciudades es distinto (no son copias)', () => {
+    const intros = C.CITY_PAGES.map(c => c.intro.join(' '))
+    assert.equal(new Set(intros).size, 3)
+    const titles = C.CITY_PAGES.map(c => c.title)
+    assert.equal(new Set(titles).size, 3)
   })
 })
 
@@ -83,9 +88,7 @@ describe('integración en la web', () => {
     assert.ok(!/50\s?%/.test(idx))
     assert.ok(idx.includes("rel: 'canonical'"))
   })
-  test('sitemap con fuente dinámica y Barranquilla excluida', () => {
-    const cfg = src('nuxt.config.ts')
-    assert.ok(cfg.includes("sources: ['/api/__sitemap__/urls']"))
-    assert.ok(cfg.includes('/financiacion-cirugia-plastica/barranquilla'))
+  test('sitemap con fuente dinámica', () => {
+    assert.ok(src('nuxt.config.ts').includes("sources: ['/api/__sitemap__/urls']"))
   })
 })

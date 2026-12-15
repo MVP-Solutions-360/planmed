@@ -33,13 +33,6 @@
       </ul>
     </section>
 
-    <section v-if="city.clinics.length" class="px-6 pb-16 max-w-[1000px] mx-auto">
-      <h2 class="font-serif text-3xl text-[#0C2619] mb-4">Clínicas aliadas en {{ city.name }}</h2>
-      <p class="mb-4">{{ city.clinicsNote }}</p>
-      <ul class="list-disc pl-6 space-y-1 mb-4"><li v-for="c in city.clinics" :key="c">{{ c }}</li></ul>
-      <NuxtLink to="/clinicas-aliadas" class="underline text-[#0C2619]">Ver todas las clínicas aliadas</NuxtLink>
-    </section>
-
     <section class="px-6 pb-16 max-w-[1000px] mx-auto">
       <h2 class="font-serif text-3xl text-[#0C2619] mb-6">Procedimientos que puedes financiar</h2>
       <ul class="grid gap-3 sm:grid-cols-2">

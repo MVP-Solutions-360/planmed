@@ -1,8 +1,10 @@
 // Páginas «Financiación de cirugía plástica en <ciudad>». Módulo PURO (sin imports): datos y generadores compartidos por la página,
-// el sitemap y las pruebas. Cada ciudad solo afirma lo que Planmed ya publica en su web (clínicas aliadas, proceso, requisitos).
+// el sitemap y las pruebas. Cada ciudad solo afirma lo que Planmed ya publica en su web (proceso, requisitos, plazos).
 //
-// `indexable: false` => la página existe, pero lleva noindex y no entra al sitemap hasta que el negocio confirme sus clínicas aliadas:
-// una página por ciudad sin contenido propio es contenido delgado y perjudica el posicionamiento de las demás.
+// DECISIÓN DE NEGOCIO: aquí NO se nombra ninguna clínica aliada (ni se enlaza a /clinicas-aliadas): el paciente podría contactar a la clínica
+// directamente y se perdería la financiación. Las pruebas (tests/seo) lo verifican.
+//
+// `indexable: false` => la página lleva noindex y no entra al sitemap (para ciudades sin contenido propio suficiente).
 
 // @ts-expect-error TS5097: la extensión .ts solo se permite con allowImportingTsExtensions (las pruebas de Node y el bundler la resuelven).
 import { SITE_NAME, ldJson, organizationId } from './seoSite.ts'
@@ -18,9 +20,6 @@ export interface CityPage {
   description: string
   h1: string
   intro: string[]
-  /** Clínicas aliadas que Planmed ya publica para la ciudad (vacío = no se nombra ninguna). */
-  clinics: string[]
-  clinicsNote: string
   faqs: CityFaq[]
 }
 
@@ -58,12 +57,10 @@ export const CITY_PAGES: CityPage[] = [
     h1: 'Financiación de cirugía plástica en Medellín',
     intro: [
       'Planmed te ayuda a financiar tu cirugía plástica o procedimiento estético en Medellín sin necesidad de tener todo el dinero hoy. Un asesor te acompaña desde la primera consulta hasta el desembolso.',
-      'Trabajamos con clínicas aliadas en Medellín, de modo que el pago del procedimiento se hace directamente a la IPS que lo realiza. Antes de decidir puedes simular tu cuota y revisar los procedimientos que financiamos.'
+      'Trabajamos con clínicas aliadas en Medellín: el desembolso se hace directamente a la IPS que realiza tu procedimiento. Antes de decidir puedes simular tu cuota y revisar los procedimientos que financiamos.'
     ],
-    clinics: ['Clínica Especialistas del Poblado', 'Clínica Láser', 'Pielis Institute'],
-    clinicsNote: 'Clínicas aliadas de Planmed en Medellín.',
     faqs: [
-      { question: '¿Puedo financiar mi cirugía plástica en Medellín con Planmed?', answer: 'Sí. Planmed financia procedimientos que se realizan en sus clínicas aliadas de Medellín, sujeto al estudio de crédito.' },
+      { question: '¿Puedo financiar mi cirugía plástica en Medellín con Planmed?', answer: 'Sí. Planmed financia procedimientos que se realizan con sus clínicas aliadas en Medellín, sujeto al estudio de crédito. Un asesor te orienta en el proceso.' },
       ...sharedFaqs('Medellín')
     ]
   },
@@ -76,28 +73,28 @@ export const CITY_PAGES: CityPage[] = [
     h1: 'Financiación de cirugía plástica en Cali',
     intro: [
       'Si buscas cirugía plástica a crédito en Cali, Planmed te acompaña con un plan de financiación: asesoría personalizada, estudio de crédito y desembolso a la clínica aliada que realiza tu procedimiento.',
-      'Simula tu cuota, revisa los requisitos y consulta con un asesor la disponibilidad de la clínica aliada en Cali para el procedimiento que quieres.'
+      'Simula tu cuota, revisa los requisitos y consulta con un asesor la disponibilidad en Cali para el procedimiento que quieres.'
     ],
-    clinics: ['Clínica Láser'],
-    clinicsNote: 'Clínica aliada de Planmed en Cali.',
     faqs: [
-      { question: '¿Puedo financiar mi cirugía plástica en Cali con Planmed?', answer: 'Sí, en la clínica aliada de Cali, sujeto al estudio de crédito. Un asesor te confirma la disponibilidad para tu procedimiento.' },
+      { question: '¿Puedo financiar mi cirugía plástica en Cali con Planmed?', answer: 'Sí, con las clínicas aliadas de Cali, sujeto al estudio de crédito. Un asesor te confirma la disponibilidad para tu procedimiento.' },
       ...sharedFaqs('Cali')
     ]
   },
   {
     slug: 'barranquilla',
     name: 'Barranquilla',
-    indexable: false,
+    indexable: true,
     title: 'Financiación de cirugía plástica en Barranquilla | Planmed',
-    description: 'Consulta con Planmed la financiación de tu cirugía plástica en Barranquilla: asesoría, estudio de crédito y requisitos.',
+    description: 'Financia tu cirugía plástica en Barranquilla con Planmed: asesoría, estudio de capacidad de pago y desembolso a la clínica. Conoce los requisitos y simula tu cuota.',
     h1: 'Financiación de cirugía plástica en Barranquilla',
     intro: [
-      'Planmed financia procedimientos médicos y estéticos con estudio de crédito y desembolso a la IPS que los realiza. Un asesor te confirma qué clínicas aliadas están disponibles en Barranquilla para tu procedimiento.'
+      'Si quieres financiar una cirugía plástica en Barranquilla, Planmed te ofrece un plan de pago con asesoría personalizada, estudio de capacidad de pago y desembolso a la IPS que realiza tu procedimiento.',
+      'Simula tu cuota, revisa los documentos que necesitas y habla con un asesor para confirmar la disponibilidad en Barranquilla del procedimiento que te interesa.'
     ],
-    clinics: [],
-    clinicsNote: '',
-    faqs: sharedFaqs('Barranquilla')
+    faqs: [
+      { question: '¿Puedo financiar mi cirugía plástica en Barranquilla con Planmed?', answer: 'Sí, sujeto al estudio de crédito. Un asesor te confirma la disponibilidad en Barranquilla para el procedimiento que quieres.' },
+      ...sharedFaqs('Barranquilla')
+    ]
   }
 ]
 
