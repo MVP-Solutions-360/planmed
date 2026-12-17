@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useSeoMeta, useRoute, createError, useAsyncData, navigateTo } from '#imports'
+import { useRoute, createError, useAsyncData, navigateTo } from '#imports'
 import { publicRecommendationsService } from '~/services/PublicRecommendationsService'
 import { RECOMMENDATION_SLUGS, type RecommendationPage } from '~/types/recommendations'
 import { resolveLegacySlug, type TreeTopic } from '#shared/utils/recommendationTree'
@@ -56,8 +56,8 @@ if (resolution.kind === 'redirect') {
 const isBase = RECOMMENDATION_SLUGS.some(s => s.slug === slug)
 
 if (topic.value) {
-  useSeoMeta({ title: `${topic.value.title} | Planmed`, description: `Recomendaciones de Planmed: ${topic.value.title}.` })
+  usePublicSeo({ title: `${topic.value.title} | Planmed`, description: `Recomendaciones de Planmed: ${topic.value.title}.`, path: `/recomendaciones/${slug}` })
 } else if (page.value) {
-  useSeoMeta({ title: `${page.value.title} | Planmed`, description: 'Recomendaciones de Planmed para antes, durante y después de tu cirugía plástica.' })
+  usePublicSeo({ title: `${page.value.title} | Planmed`, description: 'Recomendaciones de Planmed para antes, durante y después de tu cirugía plástica.', path: `/recomendaciones/${slug}` })
 }
 </script>

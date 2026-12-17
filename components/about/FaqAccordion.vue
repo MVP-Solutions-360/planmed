@@ -40,7 +40,9 @@
 import { ref } from 'vue'
 import type { AboutFaq } from '#shared/utils/aboutContent'
 
-defineProps<{ faqs: AboutFaq[], idPrefix?: string }>()
+// El acordeón solo usa id, pregunta y respuesta: `active` es un dato de administración (aboutContent) que no se muestra aquí.
+// Así lo aceptan tanto las FAQ administrables (AboutFaq) como las fijas de la página de financiación (FinancingFaq).
+defineProps<{ faqs: Pick<AboutFaq, 'id' | 'question' | 'answer'>[], idPrefix?: string }>()
 
 const open = ref<string | null>(null)
 const root = ref<HTMLElement | null>(null)

@@ -22,7 +22,7 @@ describe('Bono – PRP (iframe)', () => {
     assert.ok(page.includes('<SitePageShell'))
     assert.ok(page.includes(':src="BONO_PRP_APP_URL"') && page.includes('id="iframeView"') && page.includes('title="Bono PRP - Planmed"'))
     assert.ok(!/<form|<input|<select|<textarea|fetch\(|\$fetch|useFetch|v-html|postMessage|sandbox/.test(page), 'sin formularios, llamadas a API, v-html, postMessage ni sandbox')
-    assert.match(page, /rel: 'canonical'/)
+    assert.match(page, /usePublicSeo\(/) // canonical + Open Graph los fija usePublicSeo (composables/usePublicSeo.ts)
     assert.ok(!/noindex/.test(page))
   })
 

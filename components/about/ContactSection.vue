@@ -62,7 +62,7 @@
 
 <script setup lang="ts">
 // Sección «Contacto» (dirección, teléfono, correo, horario, redes y mapa) con los datos administrados en /admin/nosotros.
-// Solo muestra lo que está guardado: nada se inventa. La usan /nosotros y /financiacion.
+// Solo muestra lo que está guardado: nada se inventa. La usan /nosotros y /financiacion-cirugia-plastica/.
 import { computed } from 'vue'
 import { aboutMapQuery, aboutMapEmbedUrl, aboutMapLinkUrl, aboutPhoneHref, type AboutContent, type AboutSocialNetwork } from '#shared/utils/aboutContent'
 

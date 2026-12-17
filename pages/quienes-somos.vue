@@ -47,7 +47,7 @@
             <p>En un entorno donde muchas opciones financieras son rígidas o poco claras, Planmed se enfoca en algo distinto: adaptarse a la realidad de cada persona.</p>
             <p>Entre sus principales características se encuentran:</p>
             <ul>
-              <li>Financiación de más del 50% del valor de la cirugía</li>
+              <li>Financiación de hasta el 80 % del valor total del procedimiento, sujeto a estudio y aprobación</li>
               <li>Planes de pago desde 24 hasta 72 meses</li>
               <li>Opciones para empleados, independientes, extranjeros y pensionados</li>
               <li>Evaluación personalizada, incluso en casos con reportes en centrales</li>
@@ -158,13 +158,11 @@
 
 <script setup lang="ts">
 // Página estática (sin administración): contenido entregado por Planmed. Los videos se incrustan con youtube-nocookie, sin autoplay.
-import { useSeoMeta, useHead, useSiteConfig } from '#imports'
 import { aboutYoutubeEmbedUrl } from '#shared/utils/aboutContent'
 import { WHATSAPP_URL } from '#shared/utils/contact'
 
 const description = 'Planmed es una empresa especializada en la financiación de cirugías plásticas en Colombia. No es una clínica y no realiza procedimientos quirúrgicos.'
-useSeoMeta({ title: 'Quiénes somos | Planmed', ogTitle: 'Quiénes somos | Planmed', description, ogDescription: description, ogType: 'website' })
-useHead({ link: [{ rel: 'canonical', href: `${String(useSiteConfig().url ?? '').replace(/\/+$/, '')}/quienes-somos` }] })
+usePublicSeo({ title: 'Quiénes somos | Planmed', description, path: '/quienes-somos' })
 </script>
 
 <style scoped>

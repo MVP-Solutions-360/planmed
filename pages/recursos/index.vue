@@ -40,11 +40,11 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta } from '#imports'
 import { resourceDocuments as documents } from '~/data/resourceDocuments'
 
-useSeoMeta({
+usePublicSeo({
   title: 'Recursos | Planmed',
-  description: 'Documentos e información importante para tu proceso en Planmed.'
+  description: 'Documentos e información importante para tu proceso en Planmed.',
+  path: '/recursos'
 })
 </script>

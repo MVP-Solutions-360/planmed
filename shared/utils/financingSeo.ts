@@ -1,13 +1,13 @@
 // SEO de la página «Financiación de cirugías plásticas». Módulo PURO (sin imports): lo usan la página y las pruebas.
 //
-// Solo se declara lo que la página YA muestra: su título, su descripción y sus preguntas frecuentes visibles. No se incluyen tasas, plazos,
-// condiciones, teléfonos, direcciones ni valoraciones: nada que no esté respaldado por el contenido existente.
+// Solo se declara lo que la página YA muestra: su título, su descripción y sus preguntas frecuentes visibles (shared/utils/financingContent.ts).
+// No se incluyen tasas, plazos, cuotas, teléfonos, direcciones ni valoraciones: nada que no esté respaldado por el contenido visible.
 
 export const FINANCING_TITLE = 'Financiación de cirugías plásticas'
-export const FINANCING_SEO_TITLE = `${FINANCING_TITLE} | Planmed`
-export const FINANCING_DESCRIPTION = 'Así funciona la financiación de cirugías plásticas con Planmed: asesoría, estudio, pre aprobación y desembolso, documentos requeridos y simulador de cuota.'
-export const FINANCING_SUBTITLE = 'Conoce cómo financiar tu cirugía plástica con Planmed y encuentra el plan que se adapta a ti.'
-export const FINANCING_PATH = '/financiacion'
+export const FINANCING_SEO_TITLE = `${FINANCING_TITLE} hasta el 80 % | Planmed`
+export const FINANCING_DESCRIPTION = 'Financiación de cirugías plásticas con Planmed: hasta el 80 % del valor, sujeto a estudio. Conoce requisitos, proceso y preguntas frecuentes, y simula tu cuota.'
+export const FINANCING_SUBTITLE = 'Conoce cómo funciona la financiación de cirugías plásticas con Planmed: hasta el 80 % del valor del procedimiento, requisitos y proceso, sujeto a estudio y aprobación.'
+export const FINANCING_PATH = '/financiacion-cirugia-plastica/'
 
 const plain = (v: unknown) => (typeof v === 'string' ? v.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '')
 

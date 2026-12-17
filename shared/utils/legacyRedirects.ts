@@ -50,7 +50,9 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   '/antes-y-despues': '/testimonios/antes-y-despues',
   '/nuestros-pacientes': '/testimonios',
   '/preaprobado': '/estudio-de-creditos',
-  '/financiacion/paso-a-paso-de-como-solicitar-el-credito-para-la-financiacion': '/financiacion',
+  // La página de financiación pasó de /financiacion a /financiacion-cirugia-plastica (frase objetivo de SEO): la URL anterior y la del WordPress redirigen allí.
+  '/financiacion': '/financiacion-cirugia-plastica/',
+  '/financiacion/paso-a-paso-de-como-solicitar-el-credito-para-la-financiacion': '/financiacion-cirugia-plastica/',
   '/politicas-y-proteccion-de-datos-personales': '/politica-datos-personales',
   '/politica-de-privacidad': '/politica-datos-personales',
   '/programa-de-remision-de-pacientes': '/testimonios/programa-de-referidos',

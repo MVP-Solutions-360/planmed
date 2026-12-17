@@ -64,7 +64,7 @@
         <p class="text-white/80 font-light leading-relaxed max-w-3xl mb-8">Lo que nos diferencia es que no somos una clínica ni un banco: somos la entidad especializada en préstamos para cirugía plástica en Colombia. Aplica términos y condiciones de aprobación.</p>
         <div class="flex flex-wrap gap-3">
           <NuxtLink to="/recursos" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase border border-white/40 text-white hover:bg-white hover:text-[#0C2619] transition-colors">Cómo funciona el crédito quirúrgico</NuxtLink>
-          <NuxtLink to="/financiacion#calculadora" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">Agenda tu valoración gratuita</NuxtLink>
+          <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">Agenda tu valoración gratuita</NuxtLink>
         </div>
       </section>
 
@@ -83,7 +83,6 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta } from '#imports'
 import { publicTestimonialsService } from '~/services/PublicTestimonialsService'
 import type { TestimonialsContent } from '~/types/testimonials'
 
@@ -103,5 +102,5 @@ const content = computed(() => data.value ?? empty)
 const loaded = computed(() => status.value === 'success' || status.value === 'error')
 
 const description = 'Conoce las historias reales de pacientes que financiaron su cirugía plástica con Planmed.'
-useSeoMeta({ title: 'Pacientes felices | Planmed', description, ogTitle: 'Pacientes felices | Planmed', ogDescription: description })
+usePublicSeo({ title: 'Pacientes felices | Planmed', description, path: '/testimonios' })
 </script>

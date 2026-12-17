@@ -91,7 +91,7 @@ export function useSimulator() {
       currentQuote.value = quote;
       quoteError.value = null;
       
-      trackingService.track('SIMULATOR_CALC', '/financiacion', {
+      trackingService.track('SIMULATOR_CALC', '/financiacion-cirugia-plastica/', {
         intent: {
           item_name: procedure.value,
           financial_amount: amount.value,

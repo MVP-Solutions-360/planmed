@@ -102,7 +102,7 @@
           La viabilidad de esta intervención médica será determinada por un profesional certificado. Nuestro rol es brindarte la tranquilidad financiera para que puedas enfocarte en tu bienestar.
         </p>
         <NuxtLink
-          :to="{ path: '/financiacion', query: { procedureId: procedure.id }, hash: '#calculadora' }"
+          :to="{ path: '/financiacion-cirugia-plastica/', query: { procedureId: procedure.id }, hash: '#calculadora' }"
           class="relative inline-flex px-7 py-3 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] hover:bg-white transition-colors cursor-pointer"
         >
           SIMULAR FINANCIACIÓN
@@ -130,7 +130,7 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useSeoMeta, createError, useSiteConfig } from '#imports'
+import { createError, useSiteConfig } from '#imports'
 import { contentShortUrl } from '#shared/utils/shortLink'
 import { useAsyncData } from '#imports'
 import { publicProcedureService } from '~/services/PublicProcedureService'
@@ -195,9 +195,11 @@ onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 // SEO
-useSeoMeta({
+usePublicSeo({
   title: procedure.value.seo?.meta_title || `${procedure.value.name} | Planmed`,
-  description: procedure.value.seo?.meta_description || procedure.value.shortDescription
+  description: procedure.value.seo?.meta_description || procedure.value.shortDescription,
+  path: `/procedimientos/${procedure.value.slug ?? route.params.slug}`,
+  image: procedure.value.image || undefined
 })
 </script>
 

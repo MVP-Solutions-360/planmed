@@ -159,19 +159,19 @@ describe('menú y páginas', () => {
   })
 
   test('Financiación incluye el simulador; /simulador ya no existe como página y redirige; el menú no tiene «Financiación»', () => {
-    assert.ok(existsSync(join(ROOT, 'pages/financiacion.vue')))
+    assert.ok(existsSync(join(ROOT, 'pages/financiacion-cirugia-plastica/index.vue')))
     assert.ok(!existsSync(join(ROOT, 'pages/simulador.vue')))
     assert.ok(existsSync(join(ROOT, 'components/simulator/SimulatorPanel.vue')))
-    const page = readFileSync(join(ROOT, 'pages/financiacion.vue'), 'utf8')
+    const page = readFileSync(join(ROOT, 'pages/financiacion-cirugia-plastica/index.vue'), 'utf8')
     assert.ok(page.includes('NnAkWAmmK4A') && page.includes('<SimulatorPanel') && page.includes('id="calculadora"'))
     assert.ok(page.includes('href="#calculadora"'), 'botón de la cabecera hacia el simulador')
     for (const k of ['AboutFaqAccordion', 'AboutContactSection']) assert.ok(page.includes(k), k)
     assert.ok(!/autoplay|v-html/.test(page))
     const cfg = readFileSync(join(ROOT, 'nuxt.config.ts'), 'utf8')
-    assert.match(cfg, /'\/simulador': \{ redirect: \{ to: '\/financiacion'/)
+    assert.match(cfg, /'\/simulador': \{ redirect: \{ to: '\/financiacion-cirugia-plastica\/'/)
     const nav = readFileSync(join(ROOT, 'components/layout/Navbar.vue'), 'utf8')
-    assert.ok(!nav.includes('to="/financiacion"') && !nav.includes("to: '/financiacion'"), 'sin entrada «Financiación» en el menú')
-    assert.ok(nav.includes('to="/financiacion#calculadora"'), 'botón «Simular financiación» hacia el simulador')
+    assert.ok(!nav.includes('to="/financiacion-cirugia-plastica/"') && !nav.includes("to: '/financiacion-cirugia-plastica'"), 'sin entrada «Financiación» en el menú')
+    assert.ok(nav.includes('to="/financiacion-cirugia-plastica/#calculadora"'), 'botón «Simular financiación» hacia el simulador')
   })
 
   test('ningún enlace interno apunta ya a /simulador', async () => {

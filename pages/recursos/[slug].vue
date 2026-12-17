@@ -119,7 +119,7 @@ function goTo(id: string) {
 }
 
 const title = `${doc?.title ?? 'Documento'} | Planmed`
-useSeoMeta({ title, ogTitle: title, description: doc?.description, ogDescription: doc?.description, ogType: 'article' })
+usePublicSeo({ title, description: doc?.description, path: `/recursos/${route.params.slug}`, type: 'article' })
 </script>
 
 <style scoped>

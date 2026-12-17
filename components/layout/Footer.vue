@@ -3,7 +3,7 @@
     <div class="max-w-[1200px] mx-auto px-4 md:px-12 flex flex-col md:flex-row justify-between gap-10 md:gap-12">
       <div class="mb-6 md:mb-0 max-w-xs text-center md:text-left mx-auto md:mx-0">
         <p class="text-[#D3A76A] text-sm mb-6 leading-relaxed">
-          Financiamos directamente tus procedimientos médicos y estéticos, desde el 50% hasta el 100% de su valor.
+          Financiamos tus procedimientos médicos y estéticos hasta el 80% de su valor.
         </p>
         <!-- Redes Sociales de Planmed -->
         <div class="flex items-center justify-center md:justify-start gap-5 text-[#D3A76A]">
@@ -29,7 +29,12 @@
           </a>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-16 text-center sm:text-left mx-auto md:mx-0">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 text-center sm:text-left mx-auto md:mx-0">
+        <div class="flex flex-col gap-3 md:gap-4" data-testid="footer-financing-links">
+          <span class="text-[#D3A76A] text-xs uppercase tracking-widest font-bold mb-2">Financiación</span>
+          <NuxtLink :to="'/financiacion-cirugia-plastica/'" class="text-[#D3A76A] hover:opacity-80 transition-opacity text-sm">Financiación de cirugías plásticas</NuxtLink>
+          <NuxtLink v-for="c in footerCities" :key="c.slug" :to="cityPath(c.slug)" class="text-[#D3A76A] hover:opacity-80 transition-opacity text-sm">Cirugía plástica en {{ c.name }}</NuxtLink>
+        </div>
         <div class="flex flex-col gap-3 md:gap-4">
           <span class="text-[#D3A76A] text-xs uppercase tracking-widest font-bold mb-2">Legal</span>
           <NuxtLink :to="'/recursos'" class="text-[#D3A76A] hover:opacity-80 transition-opacity text-sm">Documentos Legales</NuxtLink>
@@ -57,4 +62,7 @@
 
 <script setup>
 import { WHATSAPP_URL } from '#shared/utils/contact'
+import { CITY_PAGES, cityPath } from '#shared/utils/seoCities'
+
+const footerCities = CITY_PAGES.filter(c => c.indexable)
 </script>

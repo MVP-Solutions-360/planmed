@@ -41,6 +41,14 @@ export function websiteNode(origin: string): Record<string, unknown> {
 /** Portada: Organization + WebSite. */
 export const homeStructuredData = (input: OrganizationInput): string => ldJson([organizationNode(input), websiteNode(input.origin)])
 
-// Título SEO obligatorio (documentacion/documentacion-maestra-planmed/15-regla-seo-titulo-obligatorio.md): valor exacto, sin marca ni sufijos.
-export const HOME_SEO_TITLE = 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED'
-export const HOME_SEO_DESCRIPTION = 'Planmed financia tu cirugía plástica en Medellín, Cali y Barranquilla: asesoría, estudio de crédito y desembolso a la clínica aliada. Conoce procedimientos y requisitos.'
+// Título SEO obligatorio (documentacion/documentacion-maestra-planmed/15-regla-seo-titulo-obligatorio.md): valor exacto.
+export const HOME_SEO_TITLE = 'FINANCIACIÓN DE CIRUGÍA PLÁSTICA | PLANMED'
+export const HOME_SEO_DESCRIPTION = 'Financia tu cirugía plástica o procedimiento estético en Colombia con Planmed: hasta el 80% del valor y clínicas aliadas en Medellín, Cali y Barranquilla.'
+
+/** Imagen Open Graph por defecto (logo) y la de la portada. Rutas dentro de /public. */
+export const SEO_DEFAULT_OG_IMAGE = '/images/branding/logo_fondo_transparente.png'
+export const SEO_HOME_OG_IMAGE = '/images/web/home.png'
+
+/** URL absoluta a partir del origen del sitio; deja intactas las que ya son absolutas. */
+export const absoluteUrl = (origin: string, pathOrUrl: string): string =>
+  /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${origin.replace(/\/+$/, '')}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`

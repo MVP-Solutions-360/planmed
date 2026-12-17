@@ -83,7 +83,13 @@ export default defineNuxtConfig({
   },
   // El sitemap solo lista páginas públicas: el panel (/admin/**) no debe ofrecerse a los buscadores.
   sitemap: {
-    exclude: ['/admin', '/admin/**'],
+    // Solo se ofrecen a los buscadores las páginas que se quieren posicionar. Quedan fuera (sin dejar de ser rastreables y enlazadas):
+    // el panel, formularios y trámites (estudio de créditos, tarjeta, bono PRP, referidos) y las páginas legales.
+    exclude: [
+      '/admin', '/admin/**',
+      '/clinicas-aliadas', '/estudio-de-creditos', '/solicitud-tarjeta', '/bono-prp', '/testimonios/programa-de-referidos',
+      '/informacion-precontractual', '/politica-datos-personales'
+    ],
     // Procedimientos, noticias y páginas por ciudad (rutas dinámicas que el módulo no descubre solo).
     sources: ['/api/__sitemap__/urls']
   },
@@ -110,8 +116,8 @@ export default defineNuxtConfig({
     '/admin/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     '/': { ssr: true },
     '/nosotros': { ssr: true },
-    // El simulador vive ahora dentro de /financiacion (sección #calculadora): la ruta anterior redirige.
-    '/simulador': { redirect: { to: '/financiacion', statusCode: 301 } },
+    // El simulador vive ahora dentro de /financiacion-cirugia-plastica (sección #calculadora): la ruta anterior redirige.
+    '/simulador': { redirect: { to: '/financiacion-cirugia-plastica/', statusCode: 301 } },
     '/recursos': { ssr: true },
     '/recursos/**': { ssr: true },
     '/blog/**': { isr: 3600 },

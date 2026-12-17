@@ -22,12 +22,10 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta, useHead, useSiteConfig } from '#imports'
 import { BONO_PRP_APP_URL, BONO_PRP_PATH, BONO_PRP_TITLE } from '#shared/utils/bonoPrp'
 
 const title = `${BONO_PRP_TITLE} | Planmed`
-useSeoMeta({ title, ogTitle: title, ogType: 'website' })
-useHead({ link: [{ rel: 'canonical', href: `${String(useSiteConfig().url ?? '').replace(/\/+$/, '')}${BONO_PRP_PATH}` }] })
+usePublicSeo({ title, description: 'Bono PRP de Planmed: conoce cómo acceder al bono y solicítalo desde esta página.', path: BONO_PRP_PATH })
 </script>
 
 <style scoped>

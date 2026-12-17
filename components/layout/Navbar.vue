@@ -64,7 +64,7 @@
           </div>
         </div>
         
-        <NuxtLink to="/financiacion#calculadora" class="bg-[#0C2619] text-white px-4 py-2.5 font-bold text-[10px] tracking-[0.15em] uppercase hover:bg-black transition-colors rounded-[2px] shadow-sm ml-4 border border-[#0C2619]">
+        <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="bg-[#0C2619] text-white px-4 py-2.5 font-bold text-[10px] tracking-[0.15em] uppercase hover:bg-black transition-colors rounded-[2px] shadow-sm ml-4 border border-[#0C2619]">
           SIMULAR FINANCIACIÓN
         </NuxtLink>
       </div>
@@ -139,7 +139,7 @@
           </div>
         </details>
 
-        <NuxtLink to="/financiacion#calculadora" @click="closeMenu" class="bg-[#0C2619] text-white px-8 py-3.5 mt-6 font-bold text-xs tracking-widest uppercase shadow-md border border-[#0C2619]">
+        <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" @click="closeMenu" class="bg-[#0C2619] text-white px-8 py-3.5 mt-6 font-bold text-xs tracking-widest uppercase shadow-md border border-[#0C2619]">
           SIMULAR FINANCIACIÓN
         </NuxtLink>
       </div>
@@ -170,7 +170,6 @@ const planmedItems = [
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/quienes-somos', label: '¿Quiénes somos?' },
   { to: '/servicios', label: 'Servicios' },
-  { to: '/clinicas-aliadas', label: 'Clínicas aliadas' },
   { to: '/estudio-de-creditos', label: 'Estudio de créditos' },
   { to: '/informacion-precontractual', label: 'Información precontractual y advertencias al consumidor' },
   { to: '/politica-datos-personales', label: 'Políticas y protección de datos personales' },

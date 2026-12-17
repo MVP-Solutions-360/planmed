@@ -22,7 +22,7 @@ describe('datos estructurados', () => {
     assert.ok(!raw.includes('aggregateRating') && !raw.includes('"address"'))
   })
   test('el título de la portada es el valor exacto de la regla SEO obligatoria', () => {
-    assert.equal(S.HOME_SEO_TITLE, 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS - MEDELLÍN | PLANMED')
+    assert.equal(S.HOME_SEO_TITLE, 'FINANCIACIÓN DE CIRUGÍA PLÁSTICA | PLANMED')
   })
   test('el JSON-LD escapa «<»', () => {
     assert.ok(!S.ldJson([{ name: '</script>' }]).includes('</script>'))
@@ -70,7 +70,15 @@ describe('redirecciones desde el WordPress anterior', () => {
     assert.equal(R.legacyRedirectTarget('//cuidado-retiro-de-biopolimeros//'), '/recomendaciones/recomendaciones-cuidados-de-cirugias-2/cuidado-retiro-de-biopolimeros')
   })
   test('rutas actuales y desconocidas no se redirigen', () => {
-    for (const p of ['/', '/financiacion', '/procedimientos/liposuccion', '/admin', '/agenda-tu-cita-de-valoracion', '/constructor']) assert.equal(R.legacyRedirectTarget(p), null, p)
+    for (const p of ['/', '/financiacion-cirugia-plastica', '/procedimientos/liposuccion', '/admin', '/agenda-tu-cita-de-valoracion', '/constructor']) assert.equal(R.legacyRedirectTarget(p), null, p)
+  })
+  test('/financiacion redirige (301, conservando la consulta) a /financiacion-cirugia-plastica; la URL nueva no se redirige', () => {
+    assert.equal(R.legacyRedirectTarget('/financiacion'), '/financiacion-cirugia-plastica/')
+    assert.equal(R.legacyRedirectTarget('/Financiacion/'), '/financiacion-cirugia-plastica/')
+    assert.equal(R.legacyRedirectTarget('/financiacion/paso-a-paso-de-como-solicitar-el-credito-para-la-financiacion'), '/financiacion-cirugia-plastica/')
+    assert.equal(R.legacyRedirectTarget('/financiacion-cirugia-plastica'), null)
+    assert.equal(R.legacyRedirectTarget('/financiacion-cirugia-plastica/'), null, 'sin bucle: el destino no se redirige a sí mismo')
+    assert.ok(/search/.test(readFileSync(join(ROOT, 'server/middleware/legacy-redirects.ts'), 'utf8')))
   })
   test('ningún destino es la portada ni apunta a sí mismo; no hay cadenas', () => {
     for (const [from, to] of Object.entries(R.LEGACY_REDIRECTS)) {
@@ -83,12 +91,81 @@ describe('redirecciones desde el WordPress anterior', () => {
 
 describe('integración en la web', () => {
   const src = rel => readFileSync(join(ROOT, rel), 'utf8')
-  test('la portada ya no declara «50% hasta el 100%» y define canonical', () => {
+  test('la portada no declara «50% hasta el 100%» y define canonical vía usePublicSeo', () => {
     const idx = src('pages/index.vue')
     assert.ok(!/50\s?%/.test(idx))
-    assert.ok(idx.includes("rel: 'canonical'"))
+    assert.ok(idx.includes('usePublicSeo('))
+    assert.ok(/canonical/.test(src('composables/usePublicSeo.ts')))
   })
   test('sitemap con fuente dinámica', () => {
     assert.ok(src('nuxt.config.ts').includes("sources: ['/api/__sitemap__/urls']"))
+  })
+
+  test('el límite máximo comunicado es 80%: ningún texto público habla de 50% hasta 100%', () => {
+    for (const f of ['components/layout/Footer.vue', 'pages/index.vue', 'shared/utils/seoSite.ts', 'shared/utils/financingSeo.ts', 'shared/utils/seoCities.ts', 'public/llms.txt']) {
+      assert.ok(!/(50|100)\s?%/.test(src(f)), `${f} contiene 50% o 100%`)
+    }
+    assert.ok(/hasta el 80%/.test(src('components/layout/Footer.vue')))
+    assert.ok(/hasta el 80%/.test(S.HOME_SEO_DESCRIPTION))
+  })
+  test('la descripción de la portada no se limita a Medellín y es de longitud razonable', () => {
+    assert.ok(/Colombia/.test(S.HOME_SEO_DESCRIPTION))
+    assert.ok(S.HOME_SEO_DESCRIPTION.length <= 170, String(S.HOME_SEO_DESCRIPTION.length))
+  })
+  test('las tres ciudades tienen enlaces internos desde el pie, la portada y /financiacion-cirugia-plastica', () => {
+    assert.ok(/cityPath\(c\.slug\)/.test(src('components/layout/Footer.vue')))
+    assert.ok(src('pages/index.vue').includes('<SeoCitiesBlock'))
+    assert.ok(src('pages/financiacion-cirugia-plastica/index.vue').includes('<SeoCitiesBlock'))
+    assert.ok(/CITY_PAGES\.filter\(c => c\.indexable\)/.test(src('components/seo/CitiesBlock.vue')))
+    assert.ok(src('pages/financiacion-cirugia-plastica/[ciudad].vue').includes('to="/financiacion-cirugia-plastica/"'))
+  })
+  test('el bloque de ciudades no nombra clínicas ni enlaza a /clinicas-aliadas', () => {
+    const b = src('components/seo/CitiesBlock.vue')
+    assert.ok(!/clinicas-aliadas/.test(b))
+    assert.ok(!/clínica laser|clinicalaser/i.test(b))
+  })
+  test('el sitemap excluye panel, formularios y páginas legales', () => {
+    const cfg = src('nuxt.config.ts')
+    for (const p of ["'/admin/**'", "'/estudio-de-creditos'", "'/solicitud-tarjeta'", "'/bono-prp'", "'/informacion-precontractual'", "'/politica-datos-personales'", "'/testimonios/programa-de-referidos'"]) assert.ok(cfg.includes(p), p)
+  })
+  test('las páginas públicas sin canonical propio usan usePublicSeo', () => {
+    for (const f of ['pages/noticias/index.vue', 'pages/noticias/[slug].vue', 'pages/procedimientos/[slug].vue', 'pages/testimonios/index.vue', 'pages/recursos/index.vue', 'pages/recursos/[slug].vue', 'pages/informacion-precontractual.vue', 'pages/estudio-de-creditos.vue', 'pages/solicitud-tarjeta.vue', 'pages/bono-prp.vue', 'pages/recomendaciones/[slug].vue', 'pages/financiacion-cirugia-plastica/index.vue', 'pages/financiacion-cirugia-plastica/[ciudad].vue']) {
+      assert.ok(src(f).includes('usePublicSeo('), f)
+    }
+  })
+  test('usePublicSeo toma el dominio de site.url y declara og:image', () => {
+    const h = src('composables/usePublicSeo.ts')
+    assert.ok(h.includes('useSiteConfig().url'))
+    assert.ok(/ogImage/.test(h) && /ogUrl/.test(h) && /canonical/.test(h))
+    assert.equal(S.absoluteUrl('https://planmed.com.co/', '/x'), 'https://planmed.com.co/x')
+    assert.equal(S.absoluteUrl('https://planmed.com.co', 'https://cdn.example/a.jpg'), 'https://cdn.example/a.jpg')
+  })
+})
+
+describe('correcciones finales previas a integrar en main', () => {
+  const src = rel => readFileSync(join(ROOT, rel), 'utf8')
+  test('/clinicas-aliadas: sin listado de clínicas, noindex+follow, fuera del menú y del sitemap', () => {
+    const page = src('pages/clinicas-aliadas.vue')
+    assert.ok(!/<SiteClinicsList|<SiteManagedPage/.test(page), 'la página no debe renderizar el listado de clínicas')
+    assert.ok(/robots:\s*'noindex, follow'/.test(page))
+    assert.ok(!/clinicas-aliadas/.test(src('components/layout/Navbar.vue')), 'sin enlace en el menú público')
+    const cfg = src('nuxt.config.ts')
+    assert.ok(/exclude:\s*\[[^\]]*'\/clinicas-aliadas'/s.test(cfg), 'excluida del sitemap')
+    assert.ok(!/clinicas-aliadas/.test(src('public/robots.txt')), 'no se bloquea en robots.txt (Google debe leer el noindex)')
+  })
+  test('«Quiénes somos» no conserva el rango antiguo de financiación', () => {
+    const p = src('pages/quienes-somos.vue')
+    assert.ok(!/más del 50\s?%/.test(p))
+    assert.ok(/hasta el 80 % del valor total del procedimiento, sujeto a estudio y aprobación/.test(p))
+  })
+  test('FaqAccordion solo exige id, pregunta y respuesta (contrato compartido con las FAQ de financiación)', () => {
+    assert.ok(/Pick<AboutFaq, 'id' \| 'question' \| 'answer'>/.test(src('components/about/FaqAccordion.vue')))
+  })
+  test('.env.production.example se versiona (excepción en .gitignore) y no trae secretos', () => {
+    assert.ok(/^!\.env\.production\.example\s*$/m.test(src('.gitignore')))
+    const env = src('.env.production.example')
+    for (const k of ['NUXT_SESSION_PASSWORD', 'NUXT_MAIL_PASSWORD', 'NUXT_MAIL_USERNAME', 'NUXT_GOOGLE_MAPS_API_KEY', 'NUXT_CRM_FORM_URL']) {
+      assert.match(env, new RegExp(`^${k}=\\s*$`, 'm'), `${k} debe ir vacío`)
+    }
   })
 })

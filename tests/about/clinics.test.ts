@@ -2,7 +2,7 @@
 // «Clínicas aliadas»: validación, persistencia local, subida de archivos, limpieza y control de acceso.
 import { test, describe, before, after } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, existsSync } from 'node:fs'
+import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -100,7 +100,7 @@ describe('acceso y persistencia', () => {
     assert.equal((await run(media, GET({ params: { name: '../clinics.json' } }))).error.statusCode, 404)
   })
 
-  test('guardar: valida (422), persiste, sanea la descripción y el público lo refleja', async () => {
+  test('guardar: valida (422), persiste, sanea la descripción y la API pública no lo expone', async () => {
     const image = await up(PNG, 'image')
     const bad = await run(put, ev({ clinics: [clinic({ image, name: '' })] }))
     assert.equal(bad.error.statusCode, 422)
@@ -113,10 +113,14 @@ describe('acceso y persistencia', () => {
     assert.ok(!error, error?.message)
     assert.equal(value.clinics[0].description, '<p>Hola <strong>mundo</strong></p>')
     assert.ok(existsSync(join(dir, 'clinics.json')))
+    // Decisión de negocio: la API pública NO expone el catálogo (lista vacía); el administrador sí lo ve completo.
     const p = await pub(GET())
-    assert.equal(p.clinics[0].name, 'Clínica Central')
-    assert.equal(p.clinics[0].documents[0].files[0].name, 'cert.pdf')
-    assert.equal((await get(GET())).clinics.length, 1)
+    assert.deepEqual(p.clinics, [])
+    assert.ok(!JSON.stringify(p).includes('Clínica Central'))
+    const adm = await get(GET())
+    assert.equal(adm.clinics.length, 1)
+    assert.equal(adm.clinics[0].name, 'Clínica Central')
+    assert.equal(adm.clinics[0].documents[0].files[0].name, 'cert.pdf')
   })
 
   test('conflicto 409; y al quitar archivos se borran del disco', async () => {
@@ -138,5 +142,29 @@ describe('acceso y persistencia', () => {
     assert.equal(kept.value.clinics.length, 1)
     const cleared = await run(put, ev({ clinics: [], updatedAt: kept.value.updatedAt }))
     assert.equal(cleared.value.clinics.length, 0)
+  })
+})
+
+describe('red médica aliada en la home: sin nombres, imágenes ni enlaces de IPS', () => {
+  const read = rel => readFileSync(join(ROOT, rel), 'utf8')
+  const sec = read('components/home/ClinicsSection.vue')
+  const code = sec.replace(/<!--[\s\S]*?-->/g, '')
+  test('la sección general sigue visible, integrada en la home y enlaza a la financiación', () => {
+    assert.ok(/data-testid="home-clinics-section"/.test(code) && /RED MÉDICA ALIADA/.test(code))
+    assert.ok(/to="\/financiacion-cirugia-plastica\/"/.test(code))
+    assert.ok(read('pages/index.vue').includes('<HomeClinicsSection />'))
+  })
+  test('no consulta el catálogo ni pinta imágenes, nombres, anclas o enlaces a /clinicas-aliadas', () => {
+    assert.ok(!/useFetch|api\/public\/clinics|clinic\.|v-for|<img|:src|clinicas-aliadas/.test(code))
+    assert.ok(!/#\$\{/.test(code), 'sin anclas con identificadores')
+  })
+  test('ninguna página ni componente público consulta el catálogo de clínicas (solo el admin y la API)', () => {
+    for (const f of ['pages/clinicas-aliadas.vue', 'pages/index.vue', 'components/layout/Navbar.vue', 'components/layout/Footer.vue', 'components/seo/CitiesBlock.vue']) {
+      assert.ok(!/api\/public\/clinics|SiteClinicsList/.test(read(f).replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '')), f)
+    }
+  })
+  test('el panel administrativo y la API de clínicas se conservan', () => {
+    for (const f of ['components/admin/ClinicsManager.vue', 'server/api/public/clinics/index.get.ts', 'shared/utils/clinics.ts', 'components/site/ClinicsList.vue']) assert.ok(existsSync(join(ROOT, f)), f)
+    assert.ok(read('layouts/admin.vue').includes('/admin/paginas/clinicas-aliadas'))
   })
 })

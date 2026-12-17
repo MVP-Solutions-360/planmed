@@ -8,7 +8,7 @@
         class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase border border-white/40 text-white hover:bg-white hover:text-[#0C2619] transition-colors">
         {{ s.label }}
       </a>
-      <NuxtLink to="/financiacion#calculadora" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">
+      <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="px-6 py-3 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">
         Simular financiación
       </NuxtLink>
     </div>

@@ -79,7 +79,7 @@ describe('imágenes, vídeos y botones: seguridad de las URLs', () => {
   })
 
   test('botón: https, mailto:, tel: o ruta interna; nunca http, javascript:, data:, //host ni credenciales', () => {
-    for (const ok of ['https://checkout.wompi.co/l/abc', 'mailto:hola@planmed.com', 'tel:+573001234567', '/financiacion#calculadora', '/recomendaciones/x']) assert.equal(t.safeCtaUrl(ok), ok)
+    for (const ok of ['https://checkout.wompi.co/l/abc', 'mailto:hola@planmed.com', 'tel:+573001234567', '/financiacion-cirugia-plastica/#calculadora', '/recomendaciones/x']) assert.equal(t.safeCtaUrl(ok), ok)
     for (const bad of ['http://inseguro.com', 'javascript:alert(1)', 'JAVASCRIPT:alert(1)', 'data:text/html,x', '//otro.com', 'https://u:p@host.com', 'https://host.com/a b', '/a\\b', 'ftp://x.com', 'mailto:sin-arroba', 'tel:abc', '', null]) {
       assert.equal(t.safeCtaUrl(bad), null, String(bad))
     }
@@ -140,9 +140,9 @@ describe('detalle del subtema: introducción y secciones', () => {
       section('callout', { content: '<p>b</p>', cta: { label: '', url: 'https://ok.example.com' } }),
       section('callout', { content: '<p>c</p>', cta: { label: 'Ir', url: 'http://sin-cifrar.com' } }),
       section('contact', { content: '<p>d</p>', cta: { label: 'Escríbenos', url: 'mailto:hola@planmed.com' } }),
-      section('contact', { content: '<p>e</p>', cta: { label: 'Interno', url: '/financiacion' } })
+      section('contact', { content: '<p>e</p>', cta: { label: 'Interno', url: '/financiacion-cirugia-plastica' } })
     ] }))
-    assert.deepEqual(d.sections.map(s => s.cta), [null, null, null, { label: 'Escríbenos', url: 'mailto:hola@planmed.com' }, { label: 'Interno', url: '/financiacion' }])
+    assert.deepEqual(d.sections.map(s => s.cta), [null, null, null, { label: 'Escríbenos', url: 'mailto:hola@planmed.com' }, { label: 'Interno', url: '/financiacion-cirugia-plastica' }])
   })
 
   test('lista con recomendaciones en `items` y lista cuyo texto está en `content`', () => {

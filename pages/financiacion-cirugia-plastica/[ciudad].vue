@@ -3,12 +3,12 @@
     <section class="bg-[#0C2619] text-white px-6 py-16 md:py-24">
       <div class="max-w-[1000px] mx-auto">
         <nav aria-label="Ruta de navegación" class="text-xs tracking-wider uppercase text-white/70 mb-6">
-          <NuxtLink to="/">Inicio</NuxtLink> / <NuxtLink to="/financiacion">Financiación</NuxtLink> / {{ city.name }}
+          <NuxtLink to="/">Inicio</NuxtLink> / <NuxtLink to="/financiacion-cirugia-plastica/">Financiación</NuxtLink> / {{ city.name }}
         </nav>
         <h1 class="font-serif text-4xl md:text-6xl font-semibold leading-tight mb-8">{{ city.h1 }}</h1>
         <p v-for="(p, i) in city.intro" :key="i" class="text-lg text-white/90 leading-relaxed mb-4 max-w-[760px]">{{ p }}</p>
         <div class="flex flex-wrap gap-4 mt-8">
-          <NuxtLink to="/financiacion#calculadora" class="bg-white text-[#0C2619] px-8 py-4 font-bold text-xs tracking-[0.1em] uppercase hover:bg-[#D3A76A] transition-colors">Simular financiación</NuxtLink>
+          <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="bg-white text-[#0C2619] px-8 py-4 font-bold text-xs tracking-[0.1em] uppercase hover:bg-[#D3A76A] transition-colors">Simular financiación</NuxtLink>
           <a :href="whatsappLink" target="_blank" rel="noopener" class="border border-white px-8 py-4 font-bold text-xs tracking-[0.1em] uppercase hover:bg-white hover:text-[#0C2619] transition-colors">Hablar con un asesor</a>
         </div>
       </div>
@@ -51,6 +51,10 @@
       </div>
     </section>
 
+    <section class="px-6 pb-8 max-w-[1000px] mx-auto">
+      <p class="leading-relaxed">¿Vives en otra ciudad? También recibimos solicitudes de financiación de personas de otras ciudades de Colombia: los procedimientos se realizan en las clínicas aliadas de Medellín, Cali y Barranquilla. Conoce <NuxtLink to="/financiacion-cirugia-plastica/" class="underline text-[#0C2619]">cómo funciona la financiación, los requisitos y el simulador</NuxtLink>.</p>
+    </section>
+
     <section class="px-6 pb-20 max-w-[1000px] mx-auto">
       <p class="text-sm text-[#444] leading-relaxed">{{ legalNote }} <NuxtLink to="/informacion-precontractual" class="underline">Información precontractual</NuxtLink>.</p>
       <p class="text-sm mt-4">Otras ciudades: <template v-for="(c, i) in otherCities" :key="c.slug"><NuxtLink :to="cityPath(c.slug)" class="underline">{{ c.name }}</NuxtLink><span v-if="i < otherCities.length - 1">, </span></template></p>
@@ -84,14 +88,9 @@ const procedures = [
 const whatsappLink = whatsappUrlWithText(`Hola, quiero información sobre financiar una cirugía plástica en ${city.name}.`)
 
 const origin = String(useSiteConfig().url ?? '').replace(/\/+$/, '')
-const canonical = `${origin}${cityPath(city.slug)}`
-useSeoMeta({
-  title: city.title, ogTitle: city.title, description: city.description, ogDescription: city.description,
-  ogType: 'website', ogUrl: canonical, ogLocale: 'es_CO', ogSiteName: 'Planmed',
-  robots: city.indexable ? 'index, follow' : 'noindex, follow'
-})
+usePublicSeo({ title: city.title, description: city.description, path: cityPath(city.slug) })
+useSeoMeta({ robots: city.indexable ? 'index, follow' : 'noindex, follow' })
 useHead({
-  link: [{ rel: 'canonical', href: canonical }],
   script: [{ type: 'application/ld+json', innerHTML: cityStructuredData(city, origin) }]
 })
 </script>

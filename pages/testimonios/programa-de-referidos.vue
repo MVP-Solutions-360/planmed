@@ -22,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta } from '#imports'
 import { publicTestimonialsService } from '~/services/PublicTestimonialsService'
 
 // Se lee de Wellezy Hub (vía Nitro) también en el servidor.
@@ -32,5 +31,5 @@ const referral = computed(() => data.value?.referral ?? { title: '', content: ''
 const loaded = computed(() => status.value === 'success' || status.value === 'error')
 
 const description = 'Conoce el programa de referidos de Planmed.'
-useSeoMeta({ title: 'Programa de referidos | Planmed', description, ogTitle: 'Programa de referidos | Planmed', ogDescription: description })
+usePublicSeo({ title: 'Programa de referidos | Planmed', description, path: '/testimonios/programa-de-referidos' })
 </script>
