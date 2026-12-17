@@ -56,9 +56,12 @@
     <!-- Lower Section: "NO NECESITAS TENERLO TODO HOY" -->
     <section class="bg-white text-[#0C2619] py-24 md:py-32 px-6">
       <div class="max-w-[1200px] mx-auto">
-        <h2 class="font-serif text-[40px] md:text-[56px] lg:text-[64px] font-medium leading-[1.1] text-center mb-24 max-w-[900px] mx-auto uppercase text-[#0C2619]">
+        <h2 class="font-serif text-[40px] md:text-[56px] lg:text-[64px] font-medium leading-[1.1] text-center mb-6 max-w-[900px] mx-auto uppercase text-[#0C2619]">
           NO NECESITAS TENERLO TODO HOY.
         </h2>
+        <p class="text-[16px] md:text-[18px] text-[#4c4546] font-normal leading-[1.6] text-center max-w-[640px] mx-auto mb-24" data-testid="home-alternativas">
+          Tenemos alternativas de financiación para ayudarte a hacer realidad tu sueño. Consulta con nuestras asesoras y descubre cuál se adapta a ti.
+        </p>
         
         <hr class="border-[#cfc4c5] mb-12" />
         
