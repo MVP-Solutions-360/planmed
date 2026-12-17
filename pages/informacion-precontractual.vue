@@ -13,8 +13,7 @@
 <script setup lang="ts">
 // Página estática (sin administración). Texto entregado por Planmed. OJO: el modal precontractual global
 // (components/common/PrecontractualModal.vue) conserva su texto anterior (incluido otro NIT); no se modificó.
-import { useSeoMeta } from '#imports'
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '#shared/utils/contact'
 
-useSeoMeta({ title: 'Información precontractual | Planmed', ogTitle: 'Información precontractual | Planmed', ogType: 'website' })
+usePublicSeo({ title: 'Información precontractual | Planmed', description: 'Información precontractual y advertencias al consumidor de Planmed antes de solicitar una financiación.', path: '/informacion-precontractual' })
 </script>

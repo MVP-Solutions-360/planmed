@@ -21,12 +21,10 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta, useHead, useSiteConfig } from '#imports'
 import { CREDIT_CARD_FORM_URL, CREDIT_CARD_LABEL, CREDIT_CARD_PATH } from '#shared/utils/creditCard'
 
 const title = `${CREDIT_CARD_LABEL} | Planmed`
-useSeoMeta({ title, ogTitle: title, ogType: 'website' })
-useHead({ link: [{ rel: 'canonical', href: `${String(useSiteConfig().url ?? '').replace(/\/+$/, '')}${CREDIT_CARD_PATH}` }] })
+usePublicSeo({ title, description: 'Solicita tu tarjeta de crédito con Planmed: diligencia el formulario y un asesor te contactará.', path: CREDIT_CARD_PATH })
 </script>
 
 <style scoped>

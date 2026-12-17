@@ -105,7 +105,7 @@
             ¿Ya sabes qué procedimiento deseas? Utiliza nuestro simulador para estructurar cuotas que se adapten a tu capacidad financiera.
           </p>
         </div>
-        <NuxtLink to="/financiacion#calculadora" class="flex-shrink-0 bg-white text-[#0C2619] px-10 py-5 font-bold text-xs tracking-widest uppercase hover:bg-gray-100 transition-colors active:scale-95 text-center w-full md:w-auto">
+        <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="flex-shrink-0 bg-white text-[#0C2619] px-10 py-5 font-bold text-xs tracking-widest uppercase hover:bg-gray-100 transition-colors active:scale-95 text-center w-full md:w-auto">
           Ir al Simulador
         </NuxtLink>
       </div>
@@ -116,7 +116,6 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { useSeoMeta, useHead, useSiteConfig } from '#imports'
 import { useAsyncData } from '#imports'
 import { publicProcedureService } from '~/services/PublicProcedureService'
 
@@ -153,20 +152,9 @@ const filtered = computed(() => {
   })
 })
 
-useSeoMeta({
+usePublicSeo({
   title: 'Procedimientos | Planmed',
-  description: 'Explora nuestro portafolio de procedimientos estéticos y descubre cómo financiarlos con Planmed.',
-  ogTitle: 'Procedimientos | Planmed',
-  ogDescription: 'Explora nuestro portafolio de procedimientos estéticos y descubre cómo financiarlos con Planmed.',
-  ogImage: '/images/branding/logo_fondo_transparente.png',
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
-  twitterImage: '/images/branding/logo_fondo_transparente.png'
-})
-
-useHead({
-  link: [
-    { rel: 'canonical', href: `${String(useSiteConfig().url ?? '').replace(/\/+$/, '')}/procedimientos` }
-  ]
+  description: 'Conoce los procedimientos de cirugía plástica y estéticos que puedes financiar con Planmed y las posibilidades de financiación de cada uno.',
+  path: '/procedimientos'
 })
 </script>

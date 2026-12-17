@@ -23,12 +23,14 @@ export interface CityPage {
   faqs: CityFaq[]
 }
 
-/** Pasos y requisitos que Planmed ya publica en /financiacion (mismos textos, resumidos). */
+/** Pasos y requisitos que Planmed ya publica en /financiacion-cirugia-plastica (mismos textos, resumidos). */
 export const CITY_STEPS = [
-  { title: 'Asesoría', text: 'Diligencias el formulario y un asesor te contacta con la información y los documentos para iniciar la valoración con especialista y el estudio de crédito.' },
-  { title: 'Estudio', text: 'Con la documentación completa se hace el estudio crediticio: evaluación en centrales de riesgo y capacidad de pago.' },
-  { title: 'Pre aprobación', text: 'Si el estudio es favorable, se fijan las fechas de las valoraciones con el especialista.' },
-  { title: 'Desembolso', text: 'Cumplidas las etapas anteriores, el desembolso se realiza a la IPS encargada de tu procedimiento.' }
+  { title: 'Solicitud y asesoría', text: 'Solicitas la financiación de un procedimiento al diligenciar el formulario. Un asesor se comunica contigo y te indica la documentación que se requiere.' },
+  { title: 'Estudio financiero y preaprobación', text: 'Con la documentación completa, Planmed realiza el estudio financiero: evaluación en centrales de riesgo y de la capacidad crediticia. Si cumples las condiciones, emite una preaprobación para el procedimiento solicitado; no es la aprobación definitiva.' },
+  { title: 'Valoración médica', text: 'Con la preaprobación, realizas la valoración médica con el especialista.' },
+  { title: 'Indicación del médico', text: 'El médico determina cuál es el procedimiento adecuado para ti. Planmed no decide ni aprueba médicamente qué cirugía debe realizarse.' },
+  { title: 'Aprobación definitiva', text: 'Se confirma considerando el resultado de la valoración. Si el procedimiento indicado coincide con el preaprobado, se mantiene la evaluación inicial; si el médico indica otro, las condiciones de financiación pueden cambiar y se revisan antes de confirmar la aprobación.' },
+  { title: 'Desembolso a la IPS', text: 'Cumplidas las condiciones y confirmada la aprobación, se realiza el desembolso a la IPS correspondiente.' }
 ] as const
 
 export const CITY_REQUIREMENTS = [
@@ -53,7 +55,7 @@ export const CITY_PAGES: CityPage[] = [
     name: 'Medellín',
     indexable: true,
     title: 'Financiación de cirugía plástica en Medellín | Planmed',
-    description: 'Financia tu cirugía plástica en Medellín con Planmed: asesoría, estudio de crédito y desembolso a la clínica aliada. Conoce requisitos, clínicas y procedimientos.',
+    description: 'Financia tu cirugía plástica en Medellín con Planmed: asesoría, estudio de crédito y desembolso a la clínica aliada. Conoce requisitos y procedimientos.',
     h1: 'Financiación de cirugía plástica en Medellín',
     intro: [
       'Planmed te ayuda a financiar tu cirugía plástica o procedimiento estético en Medellín sin necesidad de tener todo el dinero hoy. Un asesor te acompaña desde la primera consulta hasta el desembolso.',
@@ -113,7 +115,7 @@ export function cityStructuredData(city: CityPage, origin: string): string {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${b}/` },
-        { '@type': 'ListItem', position: 2, name: 'Financiación', item: `${b}/financiacion` },
+        { '@type': 'ListItem', position: 2, name: 'Financiación', item: `${b}/financiacion-cirugia-plastica/` },
         { '@type': 'ListItem', position: 3, name: city.name, item: url }
       ]
     },

@@ -130,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta, useAsyncData } from '#imports'
+import { useAsyncData } from '#imports'
 import { publicNewsService } from '~/services/PublicNewsService'
 import { richHtmlToText } from '~/utils/richText'
 import { pageWindow, parsePage } from '#shared/utils/pagination'
@@ -166,10 +166,9 @@ const heroFacts = computed(() => {
   ]
 })
 
-useSeoMeta({
+usePublicSeo({
   title: 'Noticias | Planmed',
   description: 'Descubre las últimas novedades, casos de éxito y requisitos para financiar tu cirugía plástica en Colombia.',
-  ogTitle: 'Noticias | Planmed',
-  ogDescription: 'Descubre las últimas novedades, casos de éxito y requisitos para financiar tu cirugía plástica en Colombia.',
+  path: page.value > 1 ? `/noticias?page=${page.value}` : '/noticias'
 })
 </script>

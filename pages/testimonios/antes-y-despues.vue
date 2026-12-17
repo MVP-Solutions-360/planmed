@@ -66,7 +66,7 @@
             <h2 class="font-serif text-2xl md:text-3xl font-medium leading-tight mb-3">Da el primer paso hoy</h2>
             <p class="text-white/80 font-light leading-relaxed">Explora nuestra galería y visualiza cómo podría ser tu transformación. Contáctanos para una consulta y descubre cómo nuestra financiación flexible puede ayudarte a alcanzar tus objetivos estéticos.</p>
           </div>
-          <NuxtLink to="/financiacion#calculadora" class="shrink-0 self-start md:self-center px-8 py-4 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">
+          <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="shrink-0 self-start md:self-center px-8 py-4 text-[11px] font-bold tracking-[0.15em] uppercase bg-[#D3A76A] text-[#0C2619] border border-[#D3A76A] hover:bg-white hover:border-white transition-colors">
             Simular financiación
           </NuxtLink>
         </section>
@@ -82,7 +82,6 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta } from '#imports'
 import { publicTestimonialsService } from '~/services/PublicTestimonialsService'
 
 // Se lee de Wellezy Hub (vía Nitro) también en el servidor. Hub solo entrega casos publicados con ambas imágenes.
@@ -94,5 +93,5 @@ const visibility = computed(() => data.value?.visibility.beforeAfter ?? true)
 const loaded = computed(() => status.value === 'success' || status.value === 'error')
 
 const description = 'Mira el antes y después de pacientes que financiaron su cirugía plástica con Planmed.'
-useSeoMeta({ title: 'Antes y después | Planmed', description, ogTitle: 'Antes y después | Planmed', ogDescription: description })
+usePublicSeo({ title: 'Antes y después | Planmed', description, path: '/testimonios/antes-y-despues' })
 </script>

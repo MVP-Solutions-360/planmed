@@ -26,7 +26,7 @@ defineProps({
   title: { type: String, default: null },
   description: { type: String, default: null },
   primaryText: { type: String, default: null },
-  primaryLink: { type: String, default: '/financiacion#calculadora' },
+  primaryLink: { type: String, default: '/financiacion-cirugia-plastica/#calculadora' },
   secondaryText: { type: String, default: null },
   secondaryLink: { type: String, default: WHATSAPP_URL }
 })

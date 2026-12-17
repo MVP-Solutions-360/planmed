@@ -6,8 +6,6 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta, useHead, useSiteConfig } from '#imports'
 
-useSeoMeta({ title: 'Estudio de créditos | Planmed', ogTitle: 'Estudio de créditos | Planmed', ogType: 'website' })
-useHead({ link: [{ rel: 'canonical', href: `${String(useSiteConfig().url ?? '').replace(/\/+$/, '')}/estudio-de-creditos` }] })
+usePublicSeo({ title: 'Estudio de créditos | Planmed', description: 'Diligencia el formulario de estudio de créditos de Planmed para iniciar el análisis de tu solicitud de financiación.', path: '/estudio-de-creditos' })
 </script>

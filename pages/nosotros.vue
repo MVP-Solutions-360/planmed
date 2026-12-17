@@ -85,7 +85,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useFetch, useSeoMeta, useHead, useSiteConfig } from '#imports'
+import { useFetch } from '#imports'
 import { aboutDefaultContent, aboutPublicView, aboutYoutubeId, aboutYoutubeEmbedUrl, type AboutContent } from '#shared/utils/aboutContent'
 
 // Contenido administrado desde /admin/nosotros y persistido en el servidor de la web (GET /api/public/about).
@@ -97,19 +97,11 @@ const paragraphs = computed(() => content.value.institutional.paragraphs.filter(
 const videoId = computed(() => aboutYoutubeId(content.value.video.url))
 
 const description = 'Plan Médico y Quirúrgico S.A.S. (PLANMED): entidad especializada en la suscripción y otorgamiento de préstamos de carácter privado, bajo la inspección y vigilancia de la Superintendencia de Industria y Comercio.'
-useSeoMeta({
+usePublicSeo({
   title: 'Nosotros | Planmed',
   description,
-  ogTitle: 'Nosotros | Planmed',
-  ogDescription: description,
-  ogImage: () => (content.value.hero.image.startsWith('/') ? content.value.hero.image : '/images/branding/logo_fondo_transparente.png'),
-  ogType: 'website'
-})
-
-useHead({
-  link: [
-    { rel: 'canonical', href: `${String(useSiteConfig().url ?? '').replace(/\/+$/, '')}/nosotros` }
-  ]
+  path: '/nosotros',
+  image: content.value.hero.image.startsWith('/') ? content.value.hero.image : undefined
 })
 </script>
 

@@ -193,7 +193,7 @@ export const GUIDE_FIXED_PAGES: { name: string, route: string, note: string }[] 
   { name: 'Inicio (textos)', route: '/', note: 'Solo cambian los procedimientos destacados y las clínicas de «Red médica aliada».' },
   { name: 'Quiénes somos', route: '/quienes-somos', note: 'Texto y videos fijos.' },
   { name: 'Servicios', route: '/servicios', note: 'Fijo; las preguntas frecuentes se editan en Nosotros.' },
-  { name: 'Financiación y simulador', route: '/financiacion', note: 'Fijo; las preguntas frecuentes y el contacto se editan en Nosotros. El simulador usa la tasa de usura mensual que se configura en Configuración.' },
+  { name: 'Financiación y simulador', route: '/financiacion-cirugia-plastica/', note: 'Fijo; las preguntas frecuentes y el contacto se editan en Nosotros. El simulador usa la tasa de usura mensual que se configura en Configuración.' },
   { name: 'Estudio de créditos', route: '/estudio-de-creditos', note: 'Formulario maquetado (aún no funcional).' },
   { name: 'Solicita tu tarjeta de crédito', route: '/solicitud-tarjeta', note: 'Uso interno: no aparece en el menú ni en Financiación; se accede por el enlace directo. Incrusta el formulario del CRM.' },
   { name: 'Información precontractual', route: '/informacion-precontractual', note: 'Texto legal fijo.' },

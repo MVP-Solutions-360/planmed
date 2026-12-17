@@ -20,7 +20,6 @@
 
 <script setup lang="ts">
 // Página estática (sin administración). Texto y documentos entregados por Planmed (los PDF siguen alojados en planmed.com.co).
-import { useSeoMeta } from '#imports'
 
 // OJO: el PDF de autorización tiene la Ó guardada descompuesta (O + acento combinado) en el servidor de WordPress: va como %4F%CC%81, no %C3%93 (con ésa da 404).
 const documents = [
@@ -30,5 +29,5 @@ const documents = [
   { label: 'Formato de Reclamación de Tratamiento de Datos Personales', href: 'https://planmed.com.co/wp-content/uploads/2019/03/RECLAMACIONES-DATOS-PERSONALES.docx.pdf' }
 ]
 
-useSeoMeta({ title: 'Política y protección de datos personales | Planmed', ogTitle: 'Política y protección de datos personales | Planmed', ogType: 'website' })
+usePublicSeo({ title: 'Política y protección de datos personales | Planmed', description: 'Política de tratamiento y protección de datos personales de Planmed.', path: '/politica-datos-personales' })
 </script>

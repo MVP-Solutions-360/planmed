@@ -19,7 +19,7 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
   test('es de uso interno: ni el menú ni Financiación enlazan a la vista, pero la vista existe', () => {
     const nav = read('components/layout/Navbar.vue')
     assert.ok(!nav.includes('CREDIT_CARD') && !nav.includes('solicitud-tarjeta') && !nav.includes('creditCard'))
-    const fin = read('pages/financiacion.vue')
+    const fin = read('pages/financiacion-cirugia-plastica/index.vue')
     assert.ok(fin.includes('id="calculadora"'))
     assert.ok(!fin.includes('credit-card') && !fin.includes('solicitud-tarjeta') && !fin.includes('CREDIT_CARD'))
     assert.ok(existsSync(join(ROOT, 'pages/solicitud-tarjeta.vue')))
@@ -32,7 +32,7 @@ describe('Solicita tu tarjeta de crédito (maqueta)', () => {
     assert.ok(!/<form|<input|<select|<textarea|fetch\(|\$fetch|useFetch|v-html|sandbox/.test(page), 'sin formularios paralelos, llamadas a API ni sandbox que rompa el envío')
     assert.ok(/title="[^"]+"/.test(page.slice(page.indexOf('<iframe'))), 'iframe con título accesible')
     assert.ok(!page.includes('Próximamente'), 'ya no es una maqueta')
-    assert.match(page, /rel: 'canonical'/)
+    assert.match(page, /usePublicSeo\(/) // canonical + Open Graph los fija usePublicSeo (composables/usePublicSeo.ts)
     assert.ok(!/noindex/.test(page))
   })
 

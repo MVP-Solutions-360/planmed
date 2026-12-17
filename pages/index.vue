@@ -8,7 +8,7 @@
       
       <section class="relative z-10 max-w-[1440px] mx-auto px-6 pt-12 pb-24 md:pt-20 lg:flex lg:items-center lg:justify-between gap-12 min-h-[calc(100vh-88px)]">
         <!-- Left: Text -->
-        <div class="lg:w-1/2 max-w-[650px] flex flex-col items-start z-10 relative py-12">
+        <div class="lg:w-1/2 max-w-[650px] flex flex-col items-start z-10 relative py-12 lg:pr-10">
           <h1 class="font-serif text-[44px] md:text-[64px] lg:text-[84px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-8 uppercase break-words drop-shadow-sm">
             TU<br />
             PROXIMA<br />
@@ -20,11 +20,11 @@
           
           <div class="pl-6 md:pl-8 border-l-2 border-white mb-12">
             <p class="text-[16px] md:text-[18px] text-white/90 font-normal leading-[1.6]">
-              Financia tu procedimiento estético con opciones pensadas para adaptarse a tus posibilidades, sin comprometer tu estilo de vida.
+              Financia tu cirugía plástica o procedimiento estético en Colombia, hasta el 80% de su valor, con opciones pensadas para adaptarse a tus posibilidades, sin comprometer tu estilo de vida.
             </p>
           </div>
 
-          <NuxtLink :to="'/financiacion#calculadora'" class="bg-white text-[#0C2619] px-8 py-4 font-bold text-[12px] tracking-[0.1em] uppercase hover:bg-[#D3A76A] transition-colors rounded-[4px] flex items-center gap-3 shadow-md">
+          <NuxtLink :to="'/financiacion-cirugia-plastica/#calculadora'" class="bg-white text-[#0C2619] px-8 py-4 font-bold text-[12px] tracking-[0.1em] uppercase hover:bg-[#D3A76A] transition-colors rounded-[4px] flex items-center gap-3 shadow-md">
             SIMULAR FINANCIACIÓN
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
           </NuxtLink>
@@ -33,7 +33,7 @@
       <!-- Right: Image + Card -->
       <div class="lg:w-1/2 mt-16 lg:mt-0 relative w-full">
         <div class="relative w-full aspect-[4/5] overflow-hidden bg-[#e5e2e1]">
-           <img src="/images/web/home.png" alt="Aesthetic Planmed" class="w-full h-full object-cover grayscale contrast-125 brightness-95 transition-all duration-500 hover:grayscale-0" />
+           <img src="/images/web/home.png" alt="Financiación de cirugías plásticas y procedimientos estéticos con Planmed" class="w-full h-full object-cover grayscale contrast-125 brightness-95 transition-all duration-500 hover:grayscale-0" />
         </div>
 
         <!-- Card overlapping -->
@@ -91,7 +91,7 @@
 *El ejemplo utiliza una tasa referencial que puede variar de acuerdo con la tasa de usura vigente, fijada mensualmente.
 </div>
 <div class="mt-12 flex justify-center">
-          <NuxtLink to="/financiacion#calculadora" class="bg-[#0C2619] text-white px-8 py-4 font-bold text-[12px] tracking-[0.1em] uppercase hover:bg-black transition-colors rounded-[4px] flex items-center justify-center gap-3 shadow-md w-full md:w-auto">
+          <NuxtLink to="/financiacion-cirugia-plastica/#calculadora" class="bg-[#0C2619] text-white px-8 py-4 font-bold text-[12px] tracking-[0.1em] uppercase hover:bg-black transition-colors rounded-[4px] flex items-center justify-center gap-3 shadow-md w-full md:w-auto">
             SIMULAR FINANCIACIÓN
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
           </NuxtLink>
@@ -103,6 +103,7 @@
     <HomeProceduresSection />
     <HomeHowItWorksSection />
     <HomeClinicsSection />
+    <SeoCitiesBlock />
 
   </div>
 </template>
@@ -112,22 +113,11 @@ import HomeValueProposition from '~/components/home/ValueProposition.vue'
 import HomeProceduresSection from '~/components/home/ProceduresSection.vue'
 import HomeHowItWorksSection from '~/components/home/HowItWorksSection.vue'
 import HomeClinicsSection from '~/components/home/ClinicsSection.vue'
-import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION, homeStructuredData } from '#shared/utils/seoSite'
+import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION, SEO_HOME_OG_IMAGE, homeStructuredData } from '#shared/utils/seoSite'
 import { WHATSAPP_NUMBER, INSTAGRAM_URL, MESSENGER_URL } from '#shared/utils/contact'
 
-const origin = String(useSiteConfig().url ?? '').replace(/\/+$/, '')
-useSeoMeta({
-  title: HOME_SEO_TITLE,
-  ogTitle: HOME_SEO_TITLE,
-  description: HOME_SEO_DESCRIPTION,
-  ogDescription: HOME_SEO_DESCRIPTION,
-  ogType: 'website',
-  ogUrl: `${origin}/`,
-  ogLocale: 'es_CO',
-  ogSiteName: 'Planmed'
-})
+const { origin } = usePublicSeo({ title: HOME_SEO_TITLE, description: HOME_SEO_DESCRIPTION, path: '/', image: SEO_HOME_OG_IMAGE })
 useHead({
-  link: [{ rel: 'canonical', href: `${origin}/` }],
   script: [{ type: 'application/ld+json', innerHTML: homeStructuredData({ origin, telephone: `+${WHATSAPP_NUMBER}`, sameAs: [INSTAGRAM_URL, MESSENGER_URL], logoPath: '/images/branding/logo_fondo_transparente.png' }) }]
 })
 </script>
