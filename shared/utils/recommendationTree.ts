@@ -10,6 +10,8 @@
 //                              items[] = { slug, title, content, orden } } }
 // `path` NO se usa: depende de la configuración de la línea (puede ser null o la ruta histórica). Las URLs de Planmed se construyen
 // siempre con los slugs: /recomendaciones/{tema}/{subtema}. Todo valor que no cumple el contrato se descarta; nunca se inventa.
+// `short_url` tampoco se usa: el enlace corto es el propio de la web (/r/<código>, shortLink.ts) y el del Hub (dominio del Hub) no debe
+// llegar al navegador, ni siquiera en los datos de la página.
 
 // @ts-expect-error TS5097: la extensión .ts solo se permite con allowImportingTsExtensions (las pruebas de Node no usan los alias de Nuxt).
 import { countBlocks, fromPublicBlock, publicBlocksOf, type ColumnLayout, type PublicBlock, type PublicBlocks } from './contentBlocks.ts'
@@ -41,7 +43,7 @@ export interface TreeSection {
   /** Bloques de la distribución activa, ya re-validados (también para el formato anterior: derivados). */
   blocks: PublicBlocks
 }
-export interface TreeSubtopicSummary { slug: string, group: string, menuLabel: string, title: string, order: number, shortUrl: string | null }
+export interface TreeSubtopicSummary { slug: string, group: string, menuLabel: string, title: string, order: number }
 export interface TreeTopic { slug: string, menuLabel: string, title: string, order: number, subtopics: TreeSubtopicSummary[] }
 export interface TreeSubtopic extends TreeSubtopicSummary {
   topic: { slug: string, title: string, menuLabel: string }
@@ -144,7 +146,7 @@ function summary(d: unknown): TreeSubtopicSummary | null {
   const title = label(s.title)
   const menuLabel = label(s.menu_label) || title
   if (!menuLabel) return null
-  return { slug: s.slug, group: label(s.grupo), menuLabel, title: title || menuLabel, order: int(s.orden), shortUrl: safeHttpUrl(s.short_url) }
+  return { slug: s.slug, group: label(s.grupo), menuLabel, title: title || menuLabel, order: int(s.orden) }
 }
 
 /**

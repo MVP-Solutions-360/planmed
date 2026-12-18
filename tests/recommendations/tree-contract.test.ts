@@ -31,7 +31,7 @@ describe('menú: lista de temas y subtemas', () => {
     assert.deepEqual(tree.map(x => x.slug), ['uno', 'dos'], 'no se reordena: manda el orden de la API')
     assert.deepEqual(tree[0].subtopics.map(s => s.slug), ['a', 'b'])
     assert.deepEqual(Object.keys(tree[0]), ['slug', 'menuLabel', 'title', 'order', 'subtopics'])
-    assert.deepEqual(Object.keys(tree[0].subtopics[0]), ['slug', 'group', 'menuLabel', 'title', 'order', 'shortUrl'])
+    assert.deepEqual(Object.keys(tree[0].subtopics[0]), ['slug', 'group', 'menuLabel', 'title', 'order'])
     assert.equal(JSON.stringify(tree).includes('company'), false)
   })
 
@@ -55,9 +55,10 @@ describe('menú: lista de temas y subtemas', () => {
     for (const bad of [null, undefined, {}, 'x', 12, [null, 3, 'a']]) assert.deepEqual(t.fromPublicTopics(bad), [])
   })
 
-  test('el enlace corto solo se conserva si es una URL http(s) válida', () => {
+  test('el short_url del Hub se descarta: nunca llega al navegador (el enlace corto es el propio /r/ de la web)', () => {
     const tree = t.fromPublicTopics([topic('uno', [sub('a', { short_url: 'javascript:alert(1)' }), sub('b', { short_url: 'https://go.example.com/xyz' })])])
-    assert.deepEqual(tree[0].subtopics.map(s => s.shortUrl), [null, 'https://go.example.com/xyz'])
+    assert.deepEqual(tree[0].subtopics.map(s => 'shortUrl' in s), [false, false])
+    assert.equal(JSON.stringify(tree).includes('go.example.com'), false)
   })
 })
 
@@ -102,7 +103,8 @@ describe('detalle del subtema: introducción y secciones', () => {
     assert.deepEqual(full.topic, { slug: 'cuidados-de-cirugias', title: 'Cuidados de cirugías', menuLabel: 'Cuidados' })
     assert.deepEqual(full.intro.image, { url: 'https://cdn.example.com/i.jpg', alt: 'Paciente' })
     assert.equal(full.intro.video.embedUrl, embed)
-    assert.equal(full.shortUrl, 'http://go.test/abc12345')
+    assert.equal('shortUrl' in full, false)
+    assert.equal(JSON.stringify(full).includes('go.test'), false)
 
     const bare = t.fromPublicSubtopic(page({ intro: { content: '', image: null, video: null } }))
     assert.deepEqual(bare.intro, { content: '', image: null, video: null })
