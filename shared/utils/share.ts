@@ -1,7 +1,7 @@
 // Acciones de compartir (copiar enlace y WhatsApp). Módulo PURO (sin imports): lo usan el componente, la página y las pruebas.
 //
 // Reglas:
-//  · El enlace corto SOLO es el que entrega Wellezy Hub (`short_url`); nunca se construye ni se adivina.
+//  · El enlace corto es siempre el propio de la web (noticias /n, procedimientos /p, recomendaciones /r y micrositios /m; ver shortLink.ts). Quien llama pasa el enlace ya validado: aquí nunca se construye ni se adivina.
 //  · Sin enlace corto se usa la URL pública de la página actual: origen del sitio (configuración) + ruta del contenido ya cargado.
 //    Una ruta del panel (/admin) o de la API (/api), con doble barra, barra invertida o caracteres de control se rechaza (null).
 //  · WhatsApp recibe título + URL en un único parámetro `text` bien codificado; no se envía nada automáticamente.

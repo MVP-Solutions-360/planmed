@@ -95,16 +95,15 @@
           </div>
         </div>
 
-        <!-- Enlace corto (de Hub; nunca se construye aquí) -->
+        <!-- Enlace corto propio de la web (/r/<código>, en el dominio del sitio) -->
         <aside class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 space-y-3 lg:sticky lg:top-4" data-testid="short-link">
           <h3 class="text-sm font-bold tracking-widest uppercase text-[#0C2619]">Enlace corto del subtema</h3>
-          <template v-if="shortLink && shortLink.active && shortLink.url">
-            <code class="block break-all rounded bg-gray-100 px-2 py-1.5 text-xs" data-testid="short-url">{{ shortLink.url }}</code>
+          <template v-if="shortUrl">
+            <code class="block break-all rounded bg-gray-100 px-2 py-1.5 text-xs" data-testid="short-url">{{ shortUrl }}</code>
             <button type="button" class="btn w-full" data-testid="copy-short-link" @click="copyShortLink">{{ copied ? 'Copiado' : 'Copiar enlace' }}</button>
           </template>
-          <p v-else-if="shortLink" class="text-xs text-gray-600" data-testid="short-link-state">{{ shortLink.message || 'Este subtema aún no tiene un enlace corto activo.' }}</p>
-          <p v-else class="text-xs text-gray-500" data-testid="short-link-state">{{ shortLinkError || 'No se pudo consultar el enlace corto.' }}</p>
-          <p class="hint">Lo genera Wellezy Hub al publicar el subtema y el tema.</p>
+          <p v-else class="text-xs text-gray-500" data-testid="short-link-state">No se pudo generar el enlace corto.</p>
+          <p class="hint">Funciona cuando el subtema y su tema están publicados.</p>
         </aside>
       </div>
 
@@ -147,11 +146,12 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
-import { useHead, useRoute } from '#imports'
+import { useHead, useRoute, useSiteConfig } from '#imports'
 import { describeTreeError, moveId, type TreeErrorInfo } from '#shared/utils/recommendationAdminApi'
 import { recommendationTreeAdmin as api } from '~/providers/HubRecommendationTreeAdminProvider'
 import { fileToOptimizedDataUrl } from '~/utils/imageFile'
-import type { TreeSection, TreeShortLink, TreeSubtopic } from '~/types/recommendationTree'
+import { contentShortUrl } from '#shared/utils/shortLink'
+import type { TreeSection, TreeSubtopic } from '~/types/recommendationTree'
 
 useHead({ title: 'Subtema de recomendaciones | Admin Planmed' })
 definePageMeta({ layout: 'admin' })
@@ -172,8 +172,6 @@ const subtopicUrl = computed(() => `${topicUrl.value}/subtemas/${subId.value}`)
 
 const sub = ref<TreeSubtopic | null>(null)
 const sections = ref<TreeSection[]>([])
-const shortLink = ref<TreeShortLink | null>(null)
-const shortLinkError = ref('')
 const loaded = ref(false)
 const loadError = ref<TreeErrorInfo | null>(null)
 const rowError = ref<TreeErrorInfo | null>(null)
@@ -230,24 +228,16 @@ async function load() {
     loaded.value = true
     return
   }
-  await loadShortLink()
   loaded.value = true
 }
 
-// El enlace corto sale de Hub; si no se puede consultar se dice, nunca se inventa una URL.
-async function loadShortLink() {
-  shortLink.value = null
-  shortLinkError.value = ''
-  try {
-    shortLink.value = await api.getShortLink(subId.value)
-  } catch (e) {
-    shortLinkError.value = describeTreeError(e).message
-  }
-}
+// Enlace corto propio de la web: se calcula con el slug del subtema (sin consultar a Hub).
+const siteUrl = String(useSiteConfig().url ?? '')
+const shortUrl = computed(() => (sub.value ? contentShortUrl(siteUrl, 'r', sub.value.slug) : null))
 
 async function copyShortLink() {
   try {
-    await navigator.clipboard.writeText(shortLink.value?.url ?? '')
+    await navigator.clipboard.writeText(shortUrl.value ?? '')
     copied.value = true
     setTimeout(() => { copied.value = false }, 2000)
   } catch {
@@ -274,7 +264,6 @@ async function togglePublished() {
   if (!res.ok) return
   void notify.success(publish ? 'Subtema publicado.' : 'Subtema oculto.')
   await refreshSub()
-  await loadShortLink()
 }
 
 /** Recarga solo los datos del subtema sin pisar lo que se está escribiendo en la introducción. */

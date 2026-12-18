@@ -1,6 +1,7 @@
-// Enlaces cortos PROPIOS de la web: noticias (/n/<código>), procedimientos (/p/<código>) y micrositios (/m/<slug>).
-// Hub no genera enlaces cortos para estos contenidos. En noticias y procedimientos el código se deriva del slug (mismo slug => mismo código,
-// sin base de datos); en micrositios el enlace corto es el propio slug. Las recomendaciones usan el `short_url` que entrega Hub.
+// Enlaces cortos PROPIOS de la web: noticias (/n/<código>), procedimientos (/p/<código>), subtemas de recomendaciones (/r/<código>) y
+// micrositios (/m/<slug>). Viven en el dominio de la propia web (no dependen del dominio de enlaces cortos del Hub). En noticias,
+// procedimientos y recomendaciones el código se deriva del slug (mismo slug => mismo código, sin base de datos); en micrositios el enlace
+// corto es el propio slug. El slug de un subtema es único en todo el árbol de recomendaciones (ver fromPublicTopics).
 // Limitación: si cambia el slug de un contenido, su enlace corto anterior deja de funcionar.
 // Módulo PURO (sin imports): lo usan las páginas, las rutas de redirección y las pruebas.
 // No cambiar el algoritmo del código: rompería los enlaces ya compartidos.
@@ -11,7 +12,7 @@ const LENGTH = 7
 export const SHORT_CODE_RE = /^[a-hj-km-np-z2-9]{7}$/
 /** Slug válido de Hub (minúsculas, dígitos y guiones medios). */
 export const SHORT_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-export type ShortLinkKind = 'n' | 'p'
+export type ShortLinkKind = 'n' | 'p' | 'r'
 
 /** FNV-1a de 64 bits del slug, escrito con un alfabeto sin caracteres ambiguos. */
 export function shortCode(slug: string): string {
@@ -32,7 +33,7 @@ function cleanOrigin(origin: string): string | null {
   return /^https?:\/\/[^/?#\s]+$/i.test(base) ? base : null
 }
 
-/** URL absoluta del enlace corto de una noticia (/n) o un procedimiento (/p); null si falta el origen o el slug no es válido. */
+/** URL absoluta del enlace corto de una noticia (/n), un procedimiento (/p) o un subtema de recomendaciones (/r); null si falta el origen o el slug no es válido. */
 export function contentShortUrl(origin: string, kind: ShortLinkKind, slug: string): string | null {
   const base = cleanOrigin(origin)
   return base && SHORT_SLUG_RE.test(slug ?? '') ? `${base}/${kind}/${shortCode(slug)}` : null

@@ -9,7 +9,7 @@
     :video-url="subtopic.intro.video?.embedUrl"
     :image="subtopic.intro.image?.url"
     :share-path="`/recomendaciones/${topic}/${slug}`"
-    :short-url="subtopic.shortUrl"
+    :short-url="shortUrl"
   >
     <RecommendationsRecommendationSections :sections="subtopic.sections" />
   </RecommendationsRecommendationShell>
@@ -19,6 +19,7 @@
 import { useSeoMeta, useHead, useRoute, createError, useAsyncData, useSiteConfig } from '#imports'
 import { publicRecommendationsService } from '~/services/PublicRecommendationsService'
 import { isRecommendationSlug, subtopicSeo } from '#shared/utils/recommendationTree'
+import { contentShortUrl } from '#shared/utils/shortLink'
 
 // Página de un SUBTEMA de recomendaciones: /recomendaciones/{tema}/{subtema}. Wellezy Hub es la fuente de verdad y se resuelve en el
 // servidor (SSR): una URL directa devuelve el contenido sin depender del navegador. Inexistente, no publicada, de otra línea o que no
@@ -52,4 +53,7 @@ useSeoMeta({
   ...(seo.image ? { ogImage: seo.image } : {})
 })
 useHead({ link: [{ rel: 'canonical', href: `${origin}${seo.canonicalPath}` }] })
+
+// Enlace corto propio de la web (/r/<código>, en el dominio del sitio); no usa el short_url del Hub. Sin origen válido se comparte la URL de la página.
+const shortUrl = contentShortUrl(origin, 'r', slug)
 </script>

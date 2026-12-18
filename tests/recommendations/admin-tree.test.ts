@@ -403,13 +403,14 @@ describe('pantallas del panel de Recomendaciones', () => {
     assert.match(page, /label: 'Recomendaciones', to: '\/admin\/recomendaciones\/temas'/)
   })
 
-  test('detalle del subtema: breadcrumbs, introducción independiente, enlace corto de Hub, secciones y la nota orientativa', () => {
+  test('detalle del subtema: breadcrumbs, introducción independiente, enlace corto propio de la web, secciones y la nota orientativa', () => {
     const page = read(PAGES.subtopic)
     assert.ok(page.includes('Puedes agregar contenido directamente en la introducción. Sin embargo, para facilitar la edición, el ordenamiento y el mantenimiento, te recomendamos organizar la información en secciones independientes.'))
-    for (const call of ['updateIntro', 'setIntroImage', 'removeIntroImage', 'getShortLink', 'listSections', 'reorderSections', 'deleteSection']) assert.ok(page.includes(call), call)
+    for (const call of ['updateIntro', 'setIntroImage', 'removeIntroImage', 'listSections', 'reorderSections', 'deleteSection']) assert.ok(page.includes(call), call)
     assert.match(page, /Añadir sección/)
     assert.match(page, /Copiar enlace/)
-    // el enlace corto sale de Hub: nada de construir URLs ni códigos
+    // el enlace corto es el propio de la web (/r/<código>, módulo shortLink.ts): la página no construye URLs ni códigos por su cuenta
+    assert.ok(page.includes("contentShortUrl(siteUrl, 'r', sub.value.slug)"))
     assert.equal(/go\.|short_code|generateCode|Math\.random/.test(code(PAGES.subtopic).replace(/short-link|short_url/g, '')), false)
     // la introducción NO se convierte en secciones
     assert.equal(/createSection/.test(page), false)

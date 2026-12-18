@@ -1,5 +1,5 @@
 // @ts-nocheck -- pruebas ejecutadas con Node (node:test); fuera del alcance del typecheck de Nuxt.
-// Enlaces cortos propios: noticias (/n), procedimientos (/p) y micrositios (/m). Hub simulado, sin red.
+// Enlaces cortos propios: noticias (/n), procedimientos (/p), subtemas de recomendaciones (/r) y micrositios (/m). Hub simulado, sin red.
 import { test, describe, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -28,6 +28,7 @@ describe('módulo de enlaces cortos', () => {
   test('noticias y procedimientos: arma la URL con el origen y la rechaza si no es válida', () => {
     assert.equal(S.contentShortUrl('https://planmed.com.co/', 'n', slug), `https://planmed.com.co/n/${S.shortCode(slug)}`)
     assert.equal(S.contentShortUrl('https://planmed.com.co', 'p', slug), `https://planmed.com.co/p/${S.shortCode(slug)}`)
+    assert.equal(S.contentShortUrl('https://planmed.com.co/', 'r', slug), `https://planmed.com.co/r/${S.shortCode(slug)}`)
     assert.equal(S.contentShortUrl('', 'n', slug), null)
     assert.equal(S.contentShortUrl('https://planmed.com.co/ruta', 'n', slug), null)
     assert.equal(S.contentShortUrl('https://planmed.com.co', 'n', 'Slug Inválido'), null)
@@ -44,8 +45,8 @@ describe('módulo de enlaces cortos', () => {
 
 describe('rutas de redirección', () => {
   const calls = []
-  let hub = { news: [], procedures: [] }
-  let news, procedures, microsite
+  let hub = { news: [], procedures: [], topics: [] }
+  let news, procedures, microsite, recommendations
   const page = (rows, last = 1) => ({ status: 200, data: { data: rows, meta: { last_page: last } } })
   const ev = params => ({ params })
   const run = async (fn, e) => { try { return { value: await fn(e) } } catch (error) { return { error } } }
@@ -61,6 +62,7 @@ describe('rutas de redirección', () => {
     g.wellezyPublicGet = async (_e, path) => {
       calls.push(path)
       const u = new URL(path, 'http://x')
+      if (u.pathname.endsWith('/recommendation-topics')) return { status: 200, data: { data: hub.topics } }
       const p = Number(u.searchParams.get('page') ?? 1)
       const rows = u.pathname.endsWith('/posts') ? hub.news : hub.procedures
       return page(rows.slice((p - 1) * 2, p * 2), Math.max(1, Math.ceil(rows.length / 2)))
@@ -68,6 +70,7 @@ describe('rutas de redirección', () => {
     news = (await imp('server/routes/n/[code].get.ts')).default
     procedures = (await imp('server/routes/p/[code].get.ts')).default
     microsite = (await imp('server/routes/m/[slug].get.ts')).default
+    recommendations = (await imp('server/routes/r/[code].get.ts')).default
   })
 
   test('/n/<código> redirige (302) a la noticia aunque esté en otra página del listado', async () => {
@@ -112,6 +115,38 @@ describe('rutas de redirección', () => {
     globalThis.wellezyPublicGet = prev
   })
 
+  const topics = [
+    { slug: 'cuidados-posoperatorios', title: 'Cuidados', menu_label: 'Cuidados', subtopics: [{ slug: 'liposuccion-cuidados', title: 'Lipo', menu_label: 'Lipo' }, { slug: 'rinoplastia-cuidados', title: 'Rino', menu_label: 'Rino' }] },
+    { slug: 'revision', title: 'Revisión', menu_label: 'Revisión', subtopics: [{ slug: 'revision-mamoplastia', title: 'Mamo', menu_label: 'Mamo' }] }
+  ]
+
+  test('/r/<código> redirige (302) al subtema dentro de su tema, sin depender de short_url del Hub', async () => {
+    hub.topics = topics
+    const r1 = await run(recommendations, ev({ code: S.shortCode('rinoplastia-cuidados') }))
+    assert.deepEqual(r1.value, { to: '/recomendaciones/cuidados-posoperatorios/rinoplastia-cuidados', code: 302 })
+    const r2 = await run(recommendations, ev({ code: S.shortCode('revision-mamoplastia').toUpperCase() }))
+    assert.deepEqual(r2.value, { to: '/recomendaciones/revision/revision-mamoplastia', code: 302 })
+  })
+
+  test('/r: código inexistente => 404; formato inválido => 404 sin consultar a Hub; Hub caído => 503; un slug inválido nunca es destino', async () => {
+    hub.topics = topics
+    assert.equal((await run(recommendations, ev({ code: 'aaaaaaa' }))).error?.statusCode, 404)
+    calls.length = 0
+    for (const code of ['', 'abc', 'ABCDEFGH', 'aaaaaa0', '../admin', 'aaaaaaa/x']) assert.equal((await run(recommendations, ev({ code }))).error?.statusCode, 404, code)
+    assert.equal(calls.length, 0)
+    hub.topics = [{ slug: 'tema', title: 'T', menu_label: 'T', subtopics: [{ slug: '../admin', title: 'X', menu_label: 'X' }] }]
+    assert.equal((await run(recommendations, ev({ code: S.shortCode('../admin') }))).error?.statusCode, 404)
+    const prev = globalThis.wellezyPublicGet
+    globalThis.wellezyPublicGet = async () => ({ status: 500, data: null })
+    assert.equal((await run(recommendations, ev({ code: 'aaaaaaa' }))).error?.statusCode, 503)
+    globalThis.wellezyPublicGet = prev
+  })
+
+  test('/r: un código de noticia o de procedimiento no abre un subtema', async () => {
+    hub.topics = topics
+    assert.equal((await run(recommendations, ev({ code: S.shortCode('solo-noticia') }))).error?.statusCode, 404)
+  })
+
   test('/m/<slug> redirige a /prp/<slug> y rechaza slugs inválidos', async () => {
     assert.deepEqual((await run(microsite, ev({ slug: 'maicol-londono' }))).value, { to: '/prp/maicol-londono', code: 302 })
     for (const slug of ['', 'Maicol', '../admin', 'a b', 'a--b', 'x'.repeat(256)]) assert.equal((await run(microsite, ev({ slug }))).error?.statusCode, 404, slug)
@@ -124,6 +159,14 @@ describe('uso en las pantallas', () => {
     assert.ok(n.includes(':short-url="shortUrl"') && n.includes("contentShortUrl(String(useSiteConfig().url ?? ''), 'n', slug)"))
     const p = read('pages/procedimientos/[slug].vue')
     assert.ok(p.includes('<CommonShareActions') && p.includes(':short-url="shortUrl"') && p.includes("'p'"))
+  })
+
+  test('subtemas de recomendaciones: página pública y panel usan el enlace /r propio, no el short_url del Hub', () => {
+    const pub = read('pages/recomendaciones/[topic]/[subtopic].vue')
+    assert.ok(pub.includes(':short-url="shortUrl"') && pub.includes("contentShortUrl(origin, 'r', slug)"))
+    assert.ok(!pub.includes('subtopic.shortUrl'))
+    const adm = read('pages/admin/recomendaciones/temas/[topic]/subtemas/[subtopic]/index.vue')
+    assert.ok(adm.includes("contentShortUrl(siteUrl, 'r', sub.value.slug)") && !adm.includes('getShortLink'))
   })
 
   test('micrositios muestran y copian el enlace corto, no /prp/<slug>', () => {
