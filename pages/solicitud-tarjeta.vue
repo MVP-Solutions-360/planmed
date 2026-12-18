@@ -1,10 +1,10 @@
 <template>
   <!-- El formulario real es el del CRM (PDT Client Solutions), incrustado tal cual: esta página no recrea sus campos ni procesa sus datos. -->
-  <SitePageShell :title="CREDIT_CARD_LABEL" subtitle="Completa el formulario para solicitar tu tarjeta de crédito." wide>
-    <section aria-label="Formulario de solicitud de tarjeta de crédito" class="card-form" data-testid="credit-card-form">
+  <SitePageShell :title="CREDIT_CARD_LABEL" subtitle="Completa el formulario para solicitar tu tarjeta." wide>
+    <section aria-label="Formulario de solicitud de tarjeta" class="card-form" data-testid="credit-card-form">
       <iframe
         :src="CREDIT_CARD_FORM_URL"
-        title="Formulario de solicitud de tarjeta de crédito Planmed"
+        title="Formulario de solicitud de tarjeta Planmed"
         class="card-frame"
         data-testid="credit-card-iframe"
         loading="eager"
@@ -24,7 +24,7 @@
 import { CREDIT_CARD_FORM_URL, CREDIT_CARD_LABEL, CREDIT_CARD_PATH } from '#shared/utils/creditCard'
 
 const title = `${CREDIT_CARD_LABEL} | Planmed`
-usePublicSeo({ title, description: 'Solicita tu tarjeta de crédito con Planmed: diligencia el formulario y un asesor te contactará.', path: CREDIT_CARD_PATH })
+usePublicSeo({ title, description: 'Solicita tu tarjeta con Planmed: diligencia el formulario y un asesor te contactará.', path: CREDIT_CARD_PATH })
 </script>
 
 <style scoped>

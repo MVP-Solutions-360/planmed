@@ -27,13 +27,6 @@
     </section>
 
     <section class="px-6 pb-16 max-w-[1000px] mx-auto">
-      <h2 class="font-serif text-3xl text-[#0C2619] mb-6">Documentos que necesitas</h2>
-      <ul class="list-disc pl-6 space-y-2 leading-relaxed">
-        <li v-for="r in requirements" :key="r">{{ r }}</li>
-      </ul>
-    </section>
-
-    <section class="px-6 pb-16 max-w-[1000px] mx-auto">
       <h2 class="font-serif text-3xl text-[#0C2619] mb-6">Procedimientos que puedes financiar</h2>
       <ul class="grid gap-3 sm:grid-cols-2">
         <li v-for="p in procedures" :key="p.slug"><NuxtLink :to="`/procedimientos/${p.slug}`" class="block bg-white border border-[#e5e2e1] p-4 hover:border-[#0C2619]">{{ p.name }}</NuxtLink></li>
@@ -46,7 +39,7 @@
       <div class="space-y-3">
         <details v-for="f in city.faqs" :key="f.question" class="bg-white border border-[#e5e2e1] p-4">
           <summary class="font-semibold cursor-pointer">{{ f.question }}</summary>
-          <p class="mt-3 leading-relaxed">{{ f.answer }}</p>
+          <CommonRichContent :html="f.answer" class="mt-3 leading-relaxed faq-rich" />
         </details>
       </div>
     </section>
@@ -66,7 +59,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { createError, useSeoMeta, useHead, useSiteConfig } from '#imports'
-import { CITY_PAGES, CITY_STEPS, CITY_REQUIREMENTS, CITY_LEGAL_NOTE, cityBySlug, cityPath, cityStructuredData } from '#shared/utils/seoCities'
+import { CITY_PAGES, CITY_STEPS, CITY_LEGAL_NOTE, cityBySlug, cityPath, cityStructuredData } from '#shared/utils/seoCities'
 import { whatsappUrlWithText } from '#shared/utils/contact'
 
 const route = useRoute()
@@ -75,7 +68,6 @@ if (!found) throw createError({ statusCode: 404, statusMessage: 'Página no enco
 const city = found
 
 const steps = CITY_STEPS
-const requirements = CITY_REQUIREMENTS
 const legalNote = CITY_LEGAL_NOTE
 const otherCities = computed(() => CITY_PAGES.filter(c => c.slug !== city.slug && c.indexable))
 // Mismos cuatro procedimientos que Planmed publica en /procedimientos.

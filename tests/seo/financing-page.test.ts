@@ -1,5 +1,5 @@
 // @ts-nocheck -- pruebas ejecutadas con Node (node:test); fuera del alcance del typecheck de Nuxt.
-// Página /financiacion-cirugia-plastica: SEO, datos estructurados y reglas comerciales (hasta 80 %, reportados, tarjeta para la cuota inicial, cobertura).
+// Página /financiacion-cirugia-plastica: SEO, datos estructurados y reglas comerciales (hasta 100 %, reportados, tarjeta para la cuota inicial, cobertura).
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -81,17 +81,18 @@ describe('SEO de /financiacion-cirugia-plastica', () => {
 })
 
 describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
-  test('el único porcentaje comunicado es 80 %: nunca 100 % ni rangos entre 50 % y 100 %', () => {
-    const found = [...publicText.matchAll(/(\d{1,3})\s?(%|por ciento)/g)].map(m => Number(m[1]))
+  test('el único porcentaje comunicado es 100 %, sujeto a estudio y aprobación: nunca 80 % ni rangos desde 50 %', () => {
+    const found = [...publicText.replace(/c[ée]dula de ciudadan[ií]a al 150 %/g, '').matchAll(/(\d{1,3})\s?(%|por ciento)/g)].map(m => Number(m[1]))
     assert.ok(found.length > 0)
-    for (const n of found) assert.equal(n, 80, `porcentaje distinto de 80: ${n}`)
-    assert.ok(!/50\s?%?\s*(hasta|a|al|-)\s*(el\s*)?100|100\s?%|financiaci[oó]n total|financiamos todo/i.test(publicText))
-    assert.equal(K.FINANCING_MAX_PERCENT, 80)
+    for (const n of found) assert.equal(n, 100, `porcentaje distinto de 100: ${n}`)
+    assert.ok(!/50\s?%?\s*(hasta|a|al|-)\s*(el\s*)?100|80\s?%|financiaci[oó]n total|financiamos todo|aprobaci[oó]n garantizada|100\s?%\s*(garantizad|aprobad|seguro)/i.test(publicText))
+    assert.ok(/hasta el 100 %/.test(publicText) && /sujeto a estudio y aprobaci[oó]n/.test(publicText))
+    assert.equal(K.FINANCING_MAX_PERCENT, 100)
   })
-  test('el ejemplo es el pedido: $10.000.000 → máximo $8.000.000, y no inventa cuota inicial, tasas ni plazos', () => {
+  test('el ejemplo es el pedido: $10.000.000 → máximo $10.000.000 (100 %), y no inventa cuota inicial, tasas ni plazos', () => {
     assert.equal(K.FINANCING_EXAMPLE_PRICE_LABEL, '$10.000.000')
-    assert.equal(K.FINANCING_EXAMPLE_MAX_LABEL, '$8.000.000')
-    assert.equal(K.FINANCING_EXAMPLE_MAX, K.FINANCING_EXAMPLE_PRICE * 0.8)
+    assert.equal(K.FINANCING_EXAMPLE_MAX_LABEL, '$10.000.000')
+    assert.equal(K.FINANCING_EXAMPLE_MAX, K.FINANCING_EXAMPLE_PRICE)
     assert.ok(!/tasa de|interés|\d+\s?(meses|cuotas)|cuota mensual de|\$\s?\d{1,3}(\.\d{3})*\s*(al|por) mes/i.test(publicText))
   })
   test('personas reportadas: no es un bloqueo automático, se estudia el caso y no se promete aprobación', () => {
@@ -100,10 +101,11 @@ describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
     assert.ok(/no garantiza la aprobación/.test(t))
     assert.ok(!/aprobaci[oó]n garantizada|sin importar (tu|su) historial|cr[eé]dito para todos|aprobaci[oó]n autom[aá]tica|sin estudio/i.test(publicText))
   })
-  test('tarjeta para la cuota inicial: voluntaria, con estudio adicional, sujeta a aprobación y sin garantía', () => {
+  test('alternativa para la cuota inicial: voluntaria, con estudio adicional, sujeta a aprobación y sin garantía', () => {
     const faq = K.FINANCING_FAQS.find(f => f.id === 'fin-faq-cuota-inicial').answer
     for (const s of ['voluntar', 'estudio de crédito adicional', 'sujeto a aprobación', 'no garantiza']) assert.ok(faq.includes(s), s)
-    for (const s of ['voluntaria', 'estudio adicional', 'sujeta a aprobación', 'no garantiza']) assert.ok(page.includes(s), s)
+    for (const s of ['voluntaria', 'estudio adicional', 'sujeta a aprobación']) assert.ok(page.includes(s), s)
+    assert.ok(!/tarjeta/i.test(faq), 'sin «tarjeta» en la respuesta de la cuota inicial')
     assert.ok(!/(tarjeta|cuota inicial)[^.]{0,80}(autom[aá]tic[ao]s?|incluid[ao] en tu)(?![^.]*no )/i.test(content.replace(/no es automática|no es un beneficio/gi, '')))
   })
   test('cobertura: Medellín, Cali y Barranquilla; no «todas las ciudades», ni «solo residentes», ni explicaciones operativas sobre otras ciudades o países', () => {
@@ -118,15 +120,27 @@ describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
     assert.ok(!/(24|48|72) ?horas|en minutos|aprobaci[oó]n inmediata|respuesta inmediata/i.test(publicText))
     assert.ok(!/clinicas-aliadas|Láser|Laser|Poblado|Pielis|Especialistas/.test(publicText))
   })
-  test('requisitos: cédula para todos; carta laboral (1 año, no más de 1 mes) y 3 colillas solo para empleados; otros perfiles remiten al asesor sin inventar requisitos', () => {
-    const d = JSON.stringify(K.FINANCING_DOCUMENTS)
-    for (const s of ['Cédula de ciudadanía', 'Carta laboral', 'mínimo 1 año', 'No expedida con más de 1 mes', 'Colillas de pago', '3 últimas colillas']) assert.ok(d.includes(s), s)
-    assert.deepEqual(K.FINANCING_DOCUMENTS.map(x => x.audience), ['todos', 'empleados', 'empleados'])
-    assert.ok(/Si no eres empleado/.test(K.FINANCING_OTHER_PROFILES_NOTE) && /tu asesor/i.test(K.FINANCING_OTHER_PROFILES_NOTE))
-    assert.ok(page.includes('data-testid="fin-docs-employees"') && page.includes('data-testid="fin-docs-other"'))
+  test('requisitos por situación laboral: empleado, independiente y pensionado; otro perfil lo indica el asesor', () => {
+    const P = Object.fromEntries(K.FINANCING_DOCUMENT_PROFILES.map(x => [x.id, x.documents.join(' ')]))
+    assert.deepEqual(K.FINANCING_DOCUMENT_PROFILES.map(x => x.id), ['empleado', 'independiente', 'pensionado'])
+    for (const s of ['Carta laboral', 'mínimo 1 año', 'no expedida con más de 1 mes', 'Últimas 3 colillas', 'Extractos bancarios del último trimestre', 'Fotocopia de la cédula de ciudadanía.']) assert.ok(P.empleado.includes(s), s)
+    for (const s of ['RUT o cámara de comercio', 'Extractos bancarios', 'cédula de ciudadanía al 150 %']) assert.ok(P.independiente.includes(s), s)
+    for (const s of ['Certificado pensional', 'Últimas 3 colillas', 'Extractos bancarios', 'cédula de ciudadanía al 150 %']) assert.ok(P.pensionado.includes(s), s)
+    assert.ok(/tu asesor/i.test(K.FINANCING_OTHER_PROFILES_NOTE) && /otra/i.test(K.FINANCING_OTHER_PROFILES_NOTE))
+    assert.ok(page.includes('data-testid="fin-docs-profiles"') && page.includes('data-testid="fin-docs-other"'))
   })
-  test('independientes, pensionados y extranjeros: no se afirma que se reciban ni que tengan los mismos requisitos (pendiente de validación comercial)', () => {
-    assert.ok(!/independiente|pensionad|mismos requisitos|mismos documentos/i.test(publicText))
+  test('la FAQ de documentos (página y ciudades) trae los tres perfiles completos', async () => {
+    const faq = K.FINANCING_FAQS.find(f => f.id === 'fin-faq-documentos').answer
+    for (const s of ['Empleado:', 'Independiente:', 'Pensionado:', 'Certificado pensional', 'RUT o cámara de comercio', 'Carta laboral']) assert.ok(faq.includes(s), s)
+    assert.equal(faq, K.FINANCING_DOCUMENTS_FAQ_ANSWER)
+    const C = await imp('shared/utils/seoCities.ts')
+    for (const c of ['medellin', 'cali', 'barranquilla']) {
+      const f = C.cityBySlug(c).faqs.find(x => x.question === '¿Qué documentos necesito?')
+      assert.equal(f.answer, K.FINANCING_DOCUMENTS_FAQ_ANSWER, c)
+    }
+  })
+  test('extranjeros: no se afirma que se reciban ni que tengan los mismos requisitos (pendiente de validación comercial)', () => {
+    assert.ok(!/mismos requisitos|mismos documentos/i.test(publicText))
     assert.ok(!/personas empleadas e independientes/i.test(publicText))
   })
   test('secuencia comercial: preaprobación → valoración médica → indicación del médico → aprobación definitiva → desembolso', () => {
@@ -213,5 +227,32 @@ describe('sitemap: corrección de la barra final de la página de financiación'
   test('solo interviene en las respuestas XML del sitemap', () => {
     for (const p of ['/sitemap.xml', '/sitemap_index.xml', '/__sitemap__/default.xml']) assert.ok(M.isSitemapXmlPath(p), p)
     for (const p of ['/', '/financiacion-cirugia-plastica/', '/api/public/news', '/mi-sitemap.xml', '/sitemap.xml.bak', '/robots.txt', '/__sitemap__/a/b.xml']) assert.ok(!M.isSitemapXmlPath(p), p)
+  })
+})
+
+describe('límite del 100 %: es comunicación, no una validación nueva', () => {
+  const src = rel => readFileSync(join(ROOT, rel), 'utf8')
+  test('el ejemplo de la home es coherente: $10M a financiar, sin cifras del 80 % anterior', () => {
+    const idx = src('pages/index.vue')
+    assert.ok(/MONTO A FINANCIAR<\/p>\s*<p[^>]*>\$10M<\/p>/.test(idx))
+    assert.ok(!/\$8M|\$235,123/.test(idx))
+  })
+  test('no se agregó ninguna restricción interna al simulador ni al formulario (regla documentada en business_rules.md)', () => {
+    for (const f of ['composables/useSimulator.ts', 'shared/utils/leadForm.ts', 'components/forms/LeadForm.vue', 'services/QuotationService.ts']) {
+      assert.ok(!/MAX_PERCENT|\*\s*0?\.8\b|\*\s*0?\.80\b|80\s?%/.test(src(f)), f)
+    }
+  })
+})
+
+describe('la documentación va después de la aprobación definitiva (paso 5)', () => {
+  test('el estudio y la preaprobación no piden documentación; el paso 5 la menciona para el desembolso', async () => {
+    const Cc = await import(pathToFileURL(join(ROOT, 'shared/utils/seoCities.ts')).href)
+    for (const steps of [K.FINANCING_STEPS, Cc.CITY_STEPS]) {
+      assert.ok(!/documentaci[oó]n/i.test(steps[1].text), 'paso 2 sin documentación')
+      assert.ok(/documentaci[oó]n necesaria para el desembolso/i.test(steps[4].text), 'paso 5 con documentación para el desembolso')
+      assert.ok(steps.indexOf(steps[4]) > steps.findIndex(x => /valoraci[oó]n m[eé]dica/i.test(x.title)))
+    }
+    const estudio = K.FINANCING_FAQS.find(f => f.id === 'fin-faq-estudio')
+    assert.ok(!/documentaci[oó]n completa/i.test(estudio.answer))
   })
 })

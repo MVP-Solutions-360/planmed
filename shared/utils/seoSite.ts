@@ -43,7 +43,7 @@ export const homeStructuredData = (input: OrganizationInput): string => ldJson([
 
 // Título SEO obligatorio (documentacion/documentacion-maestra-planmed/15-regla-seo-titulo-obligatorio.md): valor exacto.
 export const HOME_SEO_TITLE = 'FINANCIACIÓN DE CIRUGÍA PLÁSTICA | PLANMED'
-export const HOME_SEO_DESCRIPTION = 'Financia tu cirugía plástica o procedimiento estético en Colombia con Planmed: hasta el 80% del valor y clínicas aliadas en Medellín, Cali y Barranquilla.'
+export const HOME_SEO_DESCRIPTION = 'Financia tu cirugía plástica o procedimiento estético en Colombia con Planmed: hasta el 100% del valor y clínicas aliadas en Medellín, Cali y Barranquilla.'
 
 /** Imagen Open Graph por defecto (logo) y la de la portada. Rutas dentro de /public. */
 export const SEO_DEFAULT_OG_IMAGE = '/images/branding/logo_fondo_transparente.png'

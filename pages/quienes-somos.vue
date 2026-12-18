@@ -47,7 +47,7 @@
             <p>En un entorno donde muchas opciones financieras son rígidas o poco claras, Planmed se enfoca en algo distinto: adaptarse a la realidad de cada persona.</p>
             <p>Entre sus principales características se encuentran:</p>
             <ul>
-              <li>Financiación de hasta el 80 % del valor total del procedimiento, sujeto a estudio y aprobación</li>
+              <li>Financiación de hasta el 100 % del valor total del procedimiento, sujeto a estudio y aprobación</li>
               <li>Planes de pago desde 24 hasta 72 meses</li>
               <li>Opciones para empleados, independientes, extranjeros y pensionados</li>
               <li>Evaluación personalizada, incluso en casos con reportes en centrales</li>

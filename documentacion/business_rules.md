@@ -7,6 +7,7 @@ Este documento define las reglas operativas, comerciales y de comunicación vige
 1. El simulador es una herramienta **referencial** para que el usuario pueda explorar cuánto podría representar una financiación para su procedimiento.
 2. El simulador **NO debe aplicar una restricción interna del 80%**.
 3. El usuario puede simular hasta el **100% del valor del procedimiento**.
+   - *Estado actual del código (verificado 2026-12-18):* el simulador solo recibe el **monto a financiar** (entre $1.000.000 y $100.000.000, en pasos de $500.000) y el plazo; el formulario de solicitud solo pide el **monto solicitado** (entero > 0 y ≤ $1.000.000.000). **No existe** un campo «valor del procedimiento» ni ninguna validación «monto ≤ valor del procedimiento» en el simulador, el formulario, el backend ni la cotización. Esa validación **no está implementada**; si el negocio la requiere, es un desarrollo aparte.
 4. La lógica interna de operación de Planmed que permita estructurar determinados porcentajes de financiación NO debe exponerse en la interfaz ni en el copy comercial.
 5. NO mencionar en contenido público:
    - "80% con recursos propios"
@@ -25,6 +26,13 @@ Este documento define las reglas operativas, comerciales y de comunicación vige
 **PORCENTAJE DE FINANCIACIÓN PUBLICABLE**
 - Planmed puede financiar desde el **50%** del valor del procedimiento.
 - La financiación puede llegar hasta el **100%** del valor del procedimiento.
+
+**COMUNICACIÓN VIGENTE (desde 2026-12-18; antes: «hasta el 80 %»)**
+- Texto público: «hasta el 100 % del valor total del procedimiento, sujeto a estudio y aprobación».
+- Es un **máximo, no una aprobación**: se mantienen el estudio de capacidad de pago, la evaluación crediticia y las políticas de aprobación. Nunca se presenta el 100 % como aprobación garantizada.
+- Es **solo comunicación**: el porcentaje vive en una constante de contenido (`FINANCING_MAX_PERCENT`, `shared/utils/financingContent.ts`) que alimenta la página de financiación, sus FAQ y su JSON-LD. No participa en ningún cálculo ni validación.
+- El ejemplo de la portada ($10M de procedimiento, $10M a financiar, 48 meses, cuota referencial $293,904) es ilustrativo: la cuota es proporcional al ejemplo anterior ($8M → $235,123), no una tasa nueva.
+- No se publica «sin cuota inicial» ni el rango «desde 50 %» hasta que el negocio lo confirme.
 
 **MECÁNICA INTERNA DE FINANCIACIÓN — NO PUBLICAR**
 - NO documentar como contenido público la mecánica interna mediante la cual se alcanza ese porcentaje. Los recursos propios y combinaciones de crédito son estrictamente operativos.
@@ -79,3 +87,19 @@ La siguiente información pertenece al "Core" de la empresa y está estrictament
 - Cualquier mecanismo técnico u operativo no destinado al usuario final.
 
 *(Que una información sea verdadera NO significa que deba publicarse).*
+
+---
+
+## TEXTOS PENDIENTES DE DECISIÓN COMERCIAL (2026-12-18)
+
+Inventario de textos públicos que pueden resultar contradictorios con «hasta el 100 %». **No se han modificado**; requieren decisión del negocio antes de cambiarlos:
+
+1. `pages/financiacion-cirugia-plastica/index.vue` — «La cuota inicial y el monto definitivo dependen de las condiciones aplicables a cada caso» (sección de porcentaje).
+2. `pages/financiacion-cirugia-plastica/index.vue` y FAQ `fin-faq-cuota-inicial` — «¿Qué pasa si no tengo todo el dinero de la cuota inicial?» y estudio voluntario de tarjeta de crédito para la cuota inicial.
+3. `components/simulator/NextStepsSection.vue` — «¿Te preocupa la cuota inicial?» y «alternativas complementarias».
+4. `shared/utils/aboutContent.ts` — FAQ «¿Debo dar cuota inicial?» → «Todo depende del porcentaje final que se te apruebe» (contenido de Nosotros editable en el panel).
+5. `pages/testimonios/antes-y-despues.vue` — «cubrir más del 50% del valor total» (rango anterior).
+6. `pages/solicitud-tarjeta.vue` — formulario de tarjeta de crédito (ruta no indexada, uso interno).
+7. `pages/informacion-precontractual.vue`, `components/common/PrecontractualModal.vue`, `shared/utils/seoCities.ts` (`CITY_LEGAL_NOTE`) y `public/llms.txt` — «créditos con recursos propios» (aviso legal; verificar frente a la regla «recursos propios: no publicar como mecanismo»).
+8. Contenido administrable fuera del código (textos de páginas y de Nosotros guardados en el panel/Hub): no auditable desde el repositorio; revisar que no conserve «80 %» ni «50 %».
+9. Cobertura: esta regla dice «cualquier parte del mundo»; la web actualmente comunica solo ciudades de Medellín, Cali y Barranquilla y solicitudes desde otras ciudades de Colombia.

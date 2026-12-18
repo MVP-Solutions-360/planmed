@@ -20,7 +20,7 @@
           
           <div class="pl-6 md:pl-8 border-l-2 border-white mb-12">
             <p class="text-[16px] md:text-[18px] text-white/90 font-normal leading-[1.6]">
-              Financia tu cirugía plástica o procedimiento estético en Colombia, hasta el 80% de su valor, con opciones pensadas para adaptarse a tus posibilidades, sin comprometer tu estilo de vida.
+              Financia tu cirugía plástica o procedimiento estético en Colombia, hasta el 100% de su valor, con opciones pensadas para adaptarse a tus posibilidades, sin comprometer tu estilo de vida.
             </p>
           </div>
 
@@ -79,14 +79,14 @@
             
             <div class="flex flex-col gap-3">
               <p class="text-[11px] font-bold tracking-[0.1em] text-[#848484] uppercase">MONTO A FINANCIAR</p>
-              <p class="text-[24px] font-medium text-[#0C2619]">$8M</p>
+              <p class="text-[24px] font-medium text-[#0C2619]">$10M</p>
               <p class="text-[14px] text-[#848484]">Con 48 meses de plazo</p>
             </div>
           </div>
           
           <div class="flex flex-col gap-3 md:border-l md:border-[#cfc4c5] md:pl-12">
             <p class="text-[11px] font-bold tracking-[0.1em] text-[#848484] uppercase">CUOTA MENSUAL ESTIMADA</p>
-            <p class="text-[24px] font-medium text-[#0C2619]">$235,123</p>
+            <p class="text-[24px] font-medium text-[#0C2619]">$293,904</p>
           </div>
 
         </div>

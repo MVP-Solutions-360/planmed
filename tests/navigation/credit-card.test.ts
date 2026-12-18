@@ -1,5 +1,5 @@
 // @ts-nocheck -- pruebas ejecutadas con Node (node:test); fuera del alcance del typecheck de Nuxt.
-// «Solicita tu tarjeta de crédito»: vista de uso interno (solo enlace directo) que incrusta el formulario del CRM.
+// «Solicita tu tarjeta»: vista de uso interno (solo enlace directo) que incrusta el formulario del CRM.
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -10,10 +10,10 @@ import { ROOT } from '../recommendations/harness.ts'
 const read = rel => readFileSync(join(ROOT, rel), 'utf8')
 const K = await import(pathToFileURL(join(ROOT, 'shared/utils/creditCard.ts')).href)
 
-describe('Solicita tu tarjeta de crédito (maqueta)', () => {
+describe('Solicita tu tarjeta (maqueta)', () => {
   test('ruta y texto oficiales', () => {
     assert.equal(K.CREDIT_CARD_PATH, '/solicitud-tarjeta')
-    assert.equal(K.CREDIT_CARD_LABEL, 'Solicita tu tarjeta de crédito')
+    assert.equal(K.CREDIT_CARD_LABEL, 'Solicita tu tarjeta')
   })
 
   test('es de uso interno: ni el menú ni Financiación enlazan a la vista, pero la vista existe', () => {

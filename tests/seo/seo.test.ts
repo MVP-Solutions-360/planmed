@@ -46,7 +46,7 @@ describe('páginas por ciudad', () => {
   })
   test('ninguna ciudad afirma porcentajes de financiación ni «sin cuota inicial»', () => {
     const all = JSON.stringify(C.CITY_PAGES) + JSON.stringify(C.CITY_STEPS) + C.CITY_LEGAL_NOTE
-    assert.ok(!/\d+\s?%/.test(all), 'no debe haber porcentajes')
+    assert.ok(!/\d+\s?%/.test(all.replace(/c[ée]dula de ciudadan[ií]a al 150 %/g, '')), 'no debe haber porcentajes (salvo la cédula al 150 %)')
     assert.ok(!/sin cuota inicial/i.test(all))
   })
   test('títulos y descripciones con longitud razonable', () => {
@@ -101,12 +101,12 @@ describe('integración en la web', () => {
     assert.ok(src('nuxt.config.ts').includes("sources: ['/api/__sitemap__/urls']"))
   })
 
-  test('el límite máximo comunicado es 80%: ningún texto público habla de 50% hasta 100%', () => {
+  test('el límite máximo comunicado es 100%: ningún texto público conserva el 80% anterior ni el rango «desde 50%»', () => {
     for (const f of ['components/layout/Footer.vue', 'pages/index.vue', 'shared/utils/seoSite.ts', 'shared/utils/financingSeo.ts', 'shared/utils/seoCities.ts', 'public/llms.txt']) {
-      assert.ok(!/(50|100)\s?%/.test(src(f)), `${f} contiene 50% o 100%`)
+      assert.ok(!/(50|80)\s?%/.test(src(f)), `${f} contiene 50% u 80%`)
     }
-    assert.ok(/hasta el 80%/.test(src('components/layout/Footer.vue')))
-    assert.ok(/hasta el 80%/.test(S.HOME_SEO_DESCRIPTION))
+    assert.ok(/hasta el 100%/.test(src('components/layout/Footer.vue')))
+    assert.ok(/hasta el 100%/.test(S.HOME_SEO_DESCRIPTION))
   })
   test('la descripción de la portada no se limita a Medellín y es de longitud razonable', () => {
     assert.ok(/Colombia/.test(S.HOME_SEO_DESCRIPTION))
@@ -156,7 +156,7 @@ describe('correcciones finales previas a integrar en main', () => {
   test('«Quiénes somos» no conserva el rango antiguo de financiación', () => {
     const p = src('pages/quienes-somos.vue')
     assert.ok(!/más del 50\s?%/.test(p))
-    assert.ok(/hasta el 80 % del valor total del procedimiento, sujeto a estudio y aprobación/.test(p))
+    assert.ok(/hasta el 100 % del valor total del procedimiento, sujeto a estudio y aprobación/.test(p))
   })
   test('FaqAccordion solo exige id, pregunta y respuesta (contrato compartido con las FAQ de financiación)', () => {
     assert.ok(/Pick<AboutFaq, 'id' \| 'question' \| 'answer'>/.test(src('components/about/FaqAccordion.vue')))

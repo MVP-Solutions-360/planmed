@@ -59,11 +59,10 @@
           </article>
           <article aria-labelledby="fin-cuota-inicial" class="card" data-testid="fin-down-payment">
             <h2 id="fin-cuota-inicial" class="h2 uppercase !text-2xl">¿Qué pasa si no tengo todo el dinero de la cuota inicial?</h2>
-            <p class="prose-p mt-5">Tu asesor puede ofrecerte una alternativa: un estudio de crédito adicional para evaluar si es posible otorgarte una tarjeta de crédito destinada al pago de la cuota inicial.</p>
+            <p class="prose-p mt-5">Tu asesor puede ofrecerte un estudio de crédito adicional para evaluar si es posible otorgarte una alternativa destinada al pago de la cuota inicial.</p>
             <ul class="checks">
               <li>Es voluntaria: solo se realiza si tú estás de acuerdo.</li>
               <li>Requiere un estudio adicional y está sujeta a aprobación.</li>
-              <li>No garantiza que la tarjeta se otorgue: no es automática.</li>
             </ul>
           </article>
         </div>
@@ -74,7 +73,7 @@
         <div class="inner max-w-3xl">
           <h2 id="fin-quienes" class="h2 text-center uppercase">¿Quiénes pueden solicitar financiación?</h2>
           <p class="prose-p mt-6 text-center">Si quieres financiar un procedimiento de los que realizan las clínicas aliadas de Planmed, puedes presentar tu solicitud. También se estudian las solicitudes de personas reportadas en centrales de riesgo.</p>
-          <p class="prose-p mt-4 text-center">Cada solicitud se evalúa de forma individual, con base en la documentación que entregues y en el resultado del estudio de crédito. Los requisitos publicados en esta página corresponden a empleados; si tu situación laboral es otra, tu asesor te indica qué documentos aplican a tu caso.</p>
+          <p class="prose-p mt-4 text-center">Cada solicitud se evalúa de forma individual, con base en la documentación que entregues y en el resultado del estudio de crédito. Tu asesor te indica qué documentos aplican a tu caso.</p>
         </div>
       </section>
 
@@ -82,25 +81,15 @@
       <section aria-labelledby="fin-requisitos" class="band bg-white" data-testid="fin-requirements">
         <div class="inner">
           <h2 id="fin-requisitos" class="h2 text-center uppercase">Requisitos para solicitar financiación</h2>
-          <h3 class="h3 uppercase text-center mt-8">Documentos para todos los solicitantes</h3>
-          <ul class="mt-6 grid gap-8 max-w-xl mx-auto">
-            <li v-for="n in docsAll" :key="n.title" class="text-center flex flex-col items-center">
-              <h4 class="h3 uppercase">{{ n.title }}</h4>
-              <span class="icon" aria-hidden="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="n.icon" /></svg></span>
-              <p class="prose-p mt-4">{{ n.text }}</p>
-            </li>
-          </ul>
-          <h3 class="h3 uppercase text-center mt-12">Si eres empleado, además</h3>
-          <ul class="mt-6 grid md:grid-cols-2 gap-8 lg:gap-10 max-w-4xl mx-auto" data-testid="fin-docs-employees">
-            <li v-for="n in docsEmployees" :key="n.title" class="text-center flex flex-col items-center">
-              <h4 class="h3 uppercase">{{ n.title }}</h4>
-              <span class="icon" aria-hidden="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="n.icon" /></svg></span>
-              <p class="prose-p mt-4">{{ n.text }}</p>
-              <ul v-if="n.notes" class="prose-p mt-4 list-disc list-inside text-left">
-                <li v-for="note in n.notes" :key="note">{{ note }}</li>
+          <h3 class="h3 uppercase text-center mt-8">Documentos según tu situación laboral</h3>
+          <div class="mt-6 grid gap-6 md:grid-cols-3" data-testid="fin-docs-profiles">
+            <article v-for="p in docProfiles" :key="p.id" class="card" :data-testid="`fin-docs-${p.id}`">
+              <h4 class="h3 uppercase !mt-0">{{ p.profile }}</h4>
+              <ul class="checks">
+                <li v-for="d in p.documents" :key="d">{{ d }}</li>
               </ul>
-            </li>
-          </ul>
+            </article>
+          </div>
           <p class="prose-p text-center mt-8 max-w-3xl mx-auto" data-testid="fin-docs-other">{{ FINANCING_OTHER_PROFILES_NOTE }}</p>
           <div class="card mt-12 max-w-3xl mx-auto">
             <h3 class="h3 uppercase !mt-0">Condiciones de aprobación</h3>
@@ -190,19 +179,18 @@
 <script setup lang="ts">
 // Página «Financiación de cirugías plásticas»: contenido propio (shared/utils/financingContent.ts), video entregado por Planmed y el simulador de cuota
 // (sin cambios). El contacto se comparte con /nosotros. Las preguntas frecuentes ya NO vienen de /admin/nosotros: son propias de esta página para que
-// el texto visible y los datos estructurados coincidan y respeten las reglas comerciales (hasta 80 %, sin promesas de aprobación ni de tiempos).
+// el texto visible y los datos estructurados coincidan y respeten las reglas comerciales (hasta 100 %, sin promesas de aprobación ni de tiempos).
 import { computed } from 'vue'
 import { useFetch, useHead, useSiteConfig } from '#imports'
 import { aboutDefaultContent, aboutPublicView, aboutYoutubeEmbedUrl, type AboutContent } from '#shared/utils/aboutContent'
 import { FINANCING_DESCRIPTION, FINANCING_PATH, FINANCING_SEO_TITLE, FINANCING_SUBTITLE, FINANCING_TITLE, financingStructuredData } from '#shared/utils/financingSeo'
 import {
-  FINANCING_CITIES_INTRO, FINANCING_CONDITIONS, FINANCING_DOCUMENTS, FINANCING_EXAMPLE_MAX_LABEL, FINANCING_EXAMPLE_PRICE_LABEL,
+  FINANCING_CITIES_INTRO, FINANCING_CONDITIONS, FINANCING_DOCUMENT_PROFILES, FINANCING_EXAMPLE_MAX_LABEL, FINANCING_EXAMPLE_PRICE_LABEL,
   FINANCING_FAQS, FINANCING_HIGHLIGHTS, FINANCING_MAX_PERCENT, FINANCING_OTHER_PROFILES_NOTE, FINANCING_STEPS
 } from '#shared/utils/financingContent'
 
 const steps = FINANCING_STEPS
-const docsAll = FINANCING_DOCUMENTS.filter(d => d.audience === 'todos')
-const docsEmployees = FINANCING_DOCUMENTS.filter(d => d.audience === 'empleados')
+const docProfiles = FINANCING_DOCUMENT_PROFILES
 const conditions = FINANCING_CONDITIONS
 const highlights = FINANCING_HIGHLIGHTS
 const faqs = FINANCING_FAQS

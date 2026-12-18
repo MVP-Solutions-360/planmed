@@ -3,7 +3,7 @@
     <div class="max-w-[1200px] mx-auto px-4 md:px-12 flex flex-col md:flex-row justify-between gap-10 md:gap-12">
       <div class="mb-6 md:mb-0 max-w-xs text-center md:text-left mx-auto md:mx-0">
         <p class="text-[#D3A76A] text-sm mb-6 leading-relaxed">
-          Financiamos tus procedimientos médicos y estéticos hasta el 80% de su valor.
+          Financiamos tus procedimientos médicos y estéticos hasta el 100% de su valor.
         </p>
         <!-- Redes Sociales de Planmed -->
         <div class="flex items-center justify-center md:justify-start gap-5 text-[#D3A76A]">
