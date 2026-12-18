@@ -104,11 +104,6 @@ export const FINANCING_FAQS: FinancingFaq[] = [
     answer: 'Se confirma la aprobación definitiva de la financiación. Una vez confirmada, se reúne la documentación necesaria para el desembolso y se realiza el desembolso a la IPS correspondiente.'
   },
   {
-    id: 'fin-faq-preaprobacion-definitiva',
-    question: '¿La preaprobación es la aprobación definitiva?',
-    answer: 'Sí, financiamos a todas las personas siempre.'
-  },
-  {
     id: 'fin-faq-cambio-procedimiento',
     question: '¿Qué pasa si el médico indica un procedimiento distinto al que solicité?',
     answer: 'El médico determina cuál es el procedimiento adecuado para ti, y la cotización y el estudio de crédito se hacen sobre ese procedimiento. Planmed no determina médicamente qué cirugía debe realizarse: esa indicación es del médico.'

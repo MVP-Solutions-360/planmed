@@ -185,11 +185,11 @@ describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
     assert.ok(u.includes("trackingService.track('SIMULATOR_CALC', '/financiacion-cirugia-plastica/', {"))
     assert.ok(!/SIMULATOR_CALC', '\/financiacion'/.test(u))
   })
-  test('seis etapas del proceso y trece preguntas frecuentes sin respuestas repetidas', () => {
+  test('seis etapas del proceso y doce preguntas frecuentes sin respuestas repetidas', () => {
     assert.equal(K.FINANCING_STEPS.length, 6)
-    assert.equal(K.FINANCING_FAQS.length, 13)
-    assert.equal(new Set(K.FINANCING_FAQS.map(f => f.answer)).size, 13)
-    assert.equal(new Set(K.FINANCING_FAQS.map(f => f.id)).size, 13)
+    assert.equal(K.FINANCING_FAQS.length, 12)
+    assert.equal(new Set(K.FINANCING_FAQS.map(f => f.answer)).size, 12)
+    assert.equal(new Set(K.FINANCING_FAQS.map(f => f.id)).size, 12)
   })
   test('la página no cambia el simulador ni su lógica: sigue usando <SimulatorPanel /> sin props ni cálculos propios', () => {
     assert.ok(/<SimulatorPanel \/>/.test(page))
