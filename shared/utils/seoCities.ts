@@ -28,19 +28,19 @@ export interface CityPage {
 /** Pasos y requisitos que Planmed ya publica en /financiacion-cirugia-plastica (mismos textos, resumidos). */
 export const CITY_STEPS = [
   { title: 'Solicitud y asesoría', text: 'Solicitas la financiación de un procedimiento al diligenciar el formulario. Un asesor se comunica contigo y te indica la documentación que se requiere.' },
-  { title: 'Estudio financiero y preaprobación', text: 'Planmed realiza el estudio financiero: evaluación en centrales de riesgo y de la capacidad crediticia. Si cumples las condiciones, emite una preaprobación para el procedimiento solicitado; no es la aprobación definitiva.' },
-  { title: 'Valoración médica', text: 'Con la preaprobación, realizas la valoración médica con el especialista.' },
-  { title: 'Indicación del médico', text: 'El médico determina cuál es el procedimiento adecuado para ti. Planmed no decide ni aprueba médicamente qué cirugía debe realizarse.' },
-  { title: 'Aprobación definitiva', text: 'Se confirma considerando el resultado de la valoración. Si el procedimiento indicado coincide con el preaprobado, se mantiene la evaluación inicial; si el médico indica otro, las condiciones de financiación pueden cambiar y se revisan antes de confirmar la aprobación. Confirmada la aprobación, se reúne la documentación necesaria para el desembolso.' },
+  { title: 'Valoración médica', text: 'Agendas tu cita de valoración: el cirujano te revisa y determina cuál es el procedimiento adecuado para ti. Planmed no decide ni aprueba médicamente qué cirugía debe realizarse. Con ese diagnóstico se hace la cotización.' },
+  { title: 'Estudio de crédito', text: 'Planmed realiza el estudio de crédito: evaluación en centrales de riesgo y de la capacidad crediticia.' },
+  { title: 'Preaprobación', text: 'Si cumples las condiciones, se emite la preaprobación para el procedimiento indicado por el médico; no es la aprobación definitiva.' },
+  { title: 'Aprobación definitiva', text: 'Se confirma la aprobación definitiva de la financiación. Confirmada la aprobación, se reúne la documentación necesaria para el desembolso.' },
   { title: 'Desembolso a la IPS', text: 'Cumplidas las condiciones y confirmada la aprobación, se realiza el desembolso a la IPS correspondiente.' }
 ] as const
 
-export const CITY_LEGAL_NOTE = 'El crédito está sujeto a estudio y aprobación; no hay aprobación automática. Planmed otorga créditos con recursos propios, no es una IPS y no garantiza resultados médicos. Lee la información precontractual antes de decidir.'
+export const CITY_LEGAL_NOTE = 'El crédito está sujeto a estudio y aprobación. Planmed otorga créditos con recursos propios, no es una IPS y no garantiza resultados médicos. Lee la información precontractual antes de decidir.'
 
 const sharedFaqs = (city: string): CityFaq[] => [
   { question: `¿Planmed es una clínica en ${city}?`, answer: 'No. Planmed financia tu procedimiento; la cirugía la realiza el especialista en la clínica aliada que elijas entre las disponibles.' },
   { question: '¿Qué documentos necesito?', answer: FINANCING_DOCUMENTS_FAQ_ANSWER },
-  { question: '¿La aprobación es inmediata?', answer: 'No. Se hace el estudio crediticio (centrales de riesgo y capacidad de pago) y el resultado depende de ese análisis.' },
+  { question: '¿La aprobación es inmediata?', answer: 'Sí, es inmediata el día de tu cita de valoración.' },
   { question: '¿En cuántos meses puedo pagar?', answer: 'El simulador de Planmed ofrece plazos de hasta 72 meses. El plazo y la cuota definitivos se confirman en el estudio de capacidad de pago.' },
   { question: '¿Cómo calculo mi cuota?', answer: 'Puedes usar el simulador de cuota de Planmed en la página de financiación; el valor final se confirma en el estudio de crédito.' }
 ]

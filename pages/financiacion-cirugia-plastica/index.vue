@@ -54,8 +54,8 @@
         <div class="inner grid lg:grid-cols-2 gap-8 lg:gap-10">
           <article aria-labelledby="fin-reportado" class="card" data-testid="fin-reported">
             <h2 id="fin-reportado" class="h2 uppercase !text-2xl">¿Puedo solicitar financiación si estoy reportado?</h2>
-            <p class="prose-p mt-5">Estar reportado en centrales de riesgo no es, por sí solo, un motivo de rechazo automático. Puedes presentar tu solicitud: se estudia de forma individual y la decisión depende de que cumplas las condiciones del estudio de crédito y de su resultado.</p>
-            <p class="prose-p mt-4">Presentar la solicitud no garantiza la aprobación.</p>
+            <p class="prose-p mt-5">Estar reportado en centrales de riesgo no es, por sí solo, un motivo de rechazo automático. Puedes presentar tu solicitud: se estudia de forma individual.</p>
+            <p class="prose-p mt-4">Se garantiza la aprobación de más del 50 % del valor del procedimiento.</p>
           </article>
           <article aria-labelledby="fin-cuota-inicial" class="card" data-testid="fin-down-payment">
             <h2 id="fin-cuota-inicial" class="h2 uppercase !text-2xl">¿Qué pasa si no tengo todo el dinero de la cuota inicial?</h2>
@@ -96,7 +96,7 @@
             <ul class="checks">
               <li v-for="c in conditions" :key="c">{{ c }}</li>
             </ul>
-            <p class="fine mt-4">La preaprobación no es la aprobación definitiva, y ninguna etapa garantiza la financiación antes de completarse; cumplir los requisitos no la garantiza.</p>
+            <p class="fine mt-4">La preaprobación no es la aprobación definitiva. Se garantiza la aprobación de más del 50 % del valor del procedimiento.</p>
           </div>
         </div>
       </section>
@@ -113,7 +113,7 @@
               <p class="prose-p mt-4">{{ s.text }}</p>
             </li>
           </ol>
-          <p class="fine text-center mt-10">La preaprobación no es la aprobación definitiva. Los tiempos de cada etapa dependen de cada caso; no se garantizan plazos de respuesta ni desembolsos inmediatos.</p>
+          <p class="fine text-center mt-10">La preaprobación no es la aprobación definitiva. Los tiempos de cada etapa dependen de cada caso.</p>
         </div>
       </section>
 

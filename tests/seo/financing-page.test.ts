@@ -81,11 +81,11 @@ describe('SEO de /financiacion-cirugia-plastica', () => {
 })
 
 describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
-  test('el único porcentaje comunicado es 100 %, sujeto a estudio y aprobación: nunca 80 % ni rangos desde 50 %', () => {
+  test('porcentajes: «hasta el 100 %» como máximo y «más del 50 %» solo en la garantía; nunca 80 %', () => {
     const found = [...publicText.replace(/c[ée]dula de ciudadan[ií]a al 150 %/g, '').matchAll(/(\d{1,3})\s?(%|por ciento)/g)].map(m => Number(m[1]))
     assert.ok(found.length > 0)
-    for (const n of found) assert.equal(n, 100, `porcentaje distinto de 100: ${n}`)
-    assert.ok(!/50\s?%?\s*(hasta|a|al|-)\s*(el\s*)?100|80\s?%|financiaci[oó]n total|financiamos todo|aprobaci[oó]n garantizada|100\s?%\s*(garantizad|aprobad|seguro)/i.test(publicText))
+    for (const n of found) assert.ok(n === 100 || n === 50, `porcentaje no esperado: ${n}`)
+    assert.ok(!/80\s?%|financiaci[oó]n total|financiamos todo|100\s?%\s*(garantizad|aprobad|seguro)/i.test(publicText))
     assert.ok(/hasta el 100 %/.test(publicText) && /sujeto a estudio y aprobaci[oó]n/.test(publicText))
     assert.equal(K.FINANCING_MAX_PERCENT, 100)
   })
@@ -95,11 +95,11 @@ describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
     assert.equal(K.FINANCING_EXAMPLE_MAX, K.FINANCING_EXAMPLE_PRICE)
     assert.ok(!/tasa de|interés|\d+\s?(meses|cuotas)|cuota mensual de|\$\s?\d{1,3}(\.\d{3})*\s*(al|por) mes/i.test(publicText))
   })
-  test('personas reportadas: no es un bloqueo automático, se estudia el caso y no se promete aprobación', () => {
+  test('personas reportadas: no es un bloqueo automático, se estudia el caso y rige la garantía comercial de más del 50 %', () => {
     const t = page + content
     assert.ok(/no es, por sí solo, un motivo de rechazo automático/.test(t))
-    assert.ok(/no garantiza la aprobación/.test(t))
-    assert.ok(!/aprobaci[oó]n garantizada|sin importar (tu|su) historial|cr[eé]dito para todos|aprobaci[oó]n autom[aá]tica|sin estudio/i.test(publicText))
+    assert.ok(/Se garantiza la aprobación de más del 50 % del valor del procedimiento/.test(t))
+    assert.ok(!/sin importar (tu|su) historial|cr[eé]dito para todos|sin estudio/i.test(publicText))
   })
   test('alternativa para la cuota inicial: voluntaria, con estudio adicional, sujeta a aprobación y sin garantía', () => {
     const faq = K.FINANCING_FAQS.find(f => f.id === 'fin-faq-cuota-inicial').answer
@@ -143,26 +143,28 @@ describe('reglas comerciales de /financiacion-cirugia-plastica', () => {
     assert.ok(!/mismos requisitos|mismos documentos/i.test(publicText))
     assert.ok(!/personas empleadas e independientes/i.test(publicText))
   })
-  test('secuencia comercial: preaprobación → valoración médica → indicación del médico → aprobación definitiva → desembolso', () => {
+  test('secuencia comercial: valoración médica → estudio de crédito → preaprobación → aprobación definitiva → desembolso', () => {
     const st = K.FINANCING_STEPS
     assert.equal(st.length, 6)
     const idx = re => st.findIndex(x => re.test(x.title))
-    const [sol, pre, val, med, apr, des] = [/Solicitud/, /preaprobación/i, /Valoración médica/, /Indicación del médico/, /Aprobación definitiva/, /Desembolso/].map(idx)
-    assert.deepEqual([sol, pre, val, med, apr, des], [0, 1, 2, 3, 4, 5])
-    assert.ok(/emite una preaprobación para el procedimiento solicitado/.test(st[1].text))
-    assert.ok(/Con la preaprobación, realizas la valoración médica/.test(st[2].text))
-    assert.ok(/Planmed no decide ni aprueba médicamente/.test(st[3].text) && /esa indicación es del médico/.test(st[3].text))
-    assert.ok(/coincide con el preaprobado, se mantiene la evaluación inicial/.test(st[4].text) && /condiciones de financiación pueden cambiar y se revisan antes de confirmarla/.test(st[4].text))
+    const order = [/Solicitud/, /Valoración médica/, /Estudio de crédito/, /^Preaprobación/, /Aprobación definitiva/, /Desembolso/].map(idx)
+    assert.deepEqual(order, [0, 1, 2, 3, 4, 5])
+    assert.ok(/el cirujano te revisa y determina cuál es el procedimiento adecuado/.test(st[1].text) && /se hace la cotización/.test(st[1].text))
+    assert.ok(/Planmed no decide ni aprueba médicamente/.test(st[1].text) && /esa indicación es del médico/.test(st[1].text))
+    assert.ok(/centrales de riesgo/.test(st[2].text))
+    assert.ok(/se emite la preaprobación/.test(st[3].text) && /no es la aprobación definitiva/.test(st[3].text))
+    assert.ok(/Confirmada la aprobación, se reúne la documentación necesaria para el desembolso/.test(st[4].text))
     assert.ok(/confirmada la aprobación, se realiza el desembolso a la IPS correspondiente/.test(st[5].text))
   })
-  test('la valoración médica no es un requisito previo a la preaprobación y la preaprobación no se presenta como aprobación definitiva', () => {
-    const all = JSON.stringify([K.FINANCING_STEPS, K.FINANCING_CONDITIONS, K.FINANCING_FAQS.map(f => f.answer)])
-    assert.ok(!/antes de la preaprobaci|previa a la preaprobaci|requisito (previo|para la preaprobaci)|preaprobaci[oó]n (es|=) (la )?aprobaci[oó]n definitiva/i.test(all))
-    assert.ok(/Valoración médica posterior a la preaprobación/.test(K.FINANCING_CONDITIONS.join(' ')))
-    assert.ok(K.FINANCING_CONDITIONS.some(c => /distinto al preaprobado/.test(c) && /se revisan antes de confirmarla/.test(c)))
+  test('el flujo es coherente en pasos, condiciones y FAQ: la valoración va primero y la documentación después de la aprobación definitiva', () => {
+    const cond = K.FINANCING_CONDITIONS.join(' ')
+    assert.ok(/^Valoración médica/.test(K.FINANCING_CONDITIONS[0]) && /^Estudio de crédito/.test(K.FINANCING_CONDITIONS[1]))
+    assert.ok(/Aprobación definitiva: se confirma después de la preaprobación/.test(cond))
+    assert.ok(!/posterior a la preaprobaci|distinto al preaprobado|coincide con el preaprobado/i.test(JSON.stringify([K.FINANCING_STEPS, K.FINANCING_CONDITIONS, K.FINANCING_FAQS])))
     const faq = id => K.FINANCING_FAQS.find(f => f.id === id).answer
-    assert.ok(/^No\. /.test(faq('fin-faq-preaprobacion-definitiva')) && /después de la valoración médica/.test(faq('fin-faq-preaprobacion-definitiva')))
-    assert.ok(/Si el médico determina que debe realizarse uno diferente, las condiciones de financiación pueden cambiar/.test(faq('fin-faq-cambio-procedimiento')))
+    assert.ok(/agendar una cita de valoración/.test(faq('fin-faq-estudio')) && /estudio del crédito/.test(faq('fin-faq-estudio')))
+    assert.ok(/aprobación definitiva/.test(faq('fin-faq-preaprobacion')))
+    assert.ok(/la cotización y el estudio de crédito se hacen sobre ese procedimiento/.test(faq('fin-faq-cambio-procedimiento')))
     assert.ok(/La preaprobación no es la aprobación definitiva/.test(page))
   })
   test('etapas: sin tiempos ni pasos, políticas o garantías inventados', () => {
