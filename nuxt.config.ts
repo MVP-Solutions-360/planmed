@@ -93,14 +93,22 @@ export default defineNuxtConfig({
     // Procedimientos, noticias y páginas por ciudad (rutas dinámicas que el módulo no descubre solo).
     sources: ['/api/__sitemap__/urls']
   },
+
   app: {
     head: {
       title: 'FINANCIACIÓN DE CIRUGÍAS PLÁSTICAS | PLANMED',
+      meta: [
+        {
+          name: 'google-site-verification',
+          content: 'rh02O5_BC1jIL1LKk5XhWyM4UxBmnl2PFO643N39CLI'
+        }
+      ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/images/branding/logo-ico.ico' }
       ]
     }
   },
+
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
   css: ['~/assets/css/tailwind.css'],
